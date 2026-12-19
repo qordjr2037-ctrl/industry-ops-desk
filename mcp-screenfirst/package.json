@@ -1,0 +1,20 @@
+{
+  "name": "ats-recruiting-screen-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for Greenhouse/Ashby recruiting teams: AEDT-safe criteria evidence matrix, structured interview kits & scheduling SLA audits.",
+  "main": "bin/ats-recruiting-screen-mcp.js",
+  "bin": {
+    "ats-recruiting-screen-mcp": "bin/ats-recruiting-screen-mcp.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "recruiting",
+    "ats",
+    "greenhouse",
+    "ashby",
+    "interview",
+    "screening",
+    "aedt"
+  ]
+}

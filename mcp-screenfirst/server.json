@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/ats-recruiting-screen-mcp",
+  "title": "ScreenFirst \u2014 ATS Recruiting Coordinator & Evidence Matrix MCP",
+  "description": "AEDT-safe ATS candidate evidence matrix, structured interview kits & scheduling SLA auditor MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-screenfirst"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/ats-recruiting-screen-mcp-v1.0.0/ats-recruiting-screen-mcp-1.0.0.mcpb",
+      "fileSha256": "0b43e320f0d4c497aba357cac6b05be5b1b15e513e8ffd54be81b456a2c5ef98",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
