@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "fieldoffice-job-report-mcp",
+  "display_name": "FieldOffice — Technician Job Report & Estimate Follow-Up MCP",
+  "version": "1.0.0",
+  "description": "Offline field-service MCP server for HVAC, plumbing, and electrical teams: turns rough tech notes into customer job reports, 3-touch estimate follow-ups, and service-call triage.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N115?utm_source=fieldoffice-mcp&utm_medium=mcp",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/fieldoffice-job-report-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/fieldoffice-job-report-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "format_job_report",
+      "description": "Turn rough field technician notes into a structured customer-ready job completion report."
+    },
+    {
+      "name": "draft_estimate_followup",
+      "description": "Generate a 3-touch estimate follow-up sequence (24h, 3d, 7d) from job scope and quote amount."
+    },
+    {
+      "name": "triage_service_call",
+      "description": "Classify incoming field-service calls into Emergency, Same-Day, or Scheduled priority with truck checklist."
+    }
+  ]
+}

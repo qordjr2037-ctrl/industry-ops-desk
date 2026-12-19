@@ -1,0 +1,11 @@
+{
+  "name": "fieldoffice-job-report-mcp",
+  "version": "1.0.0",
+  "description": "Offline MCP server for HVAC, plumbing, and electrical teams: format technician job reports, draft 3-touch estimate follow-ups, and triage service calls.",
+  "main": "bin/fieldoffice-job-report-mcp.js",
+  "bin": {
+    "fieldoffice-job-report-mcp": "bin/fieldoffice-job-report-mcp.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "field-service", "hvac", "plumbing", "job-report", "estimate", "dispatch"]
+}
