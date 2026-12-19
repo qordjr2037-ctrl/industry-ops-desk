@@ -1,0 +1,16 @@
+{
+  "name": "restaurant-ops-checklist-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for independent restaurants & Square POS stores: bilingual EN/ES opening/closing checklists, temp log audits & staff onboarding quizzes.",
+  "main": "bin/restaurant-ops-checklist-mcp.js",
+  "bin": {
+    "restaurant-ops-checklist-mcp": "bin/restaurant-ops-checklist-mcp.js"
+  },
+  "keywords": ["mcp", "restaurant", "checklist", "square-pos", "hospitality", "shift-ops", "training"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk.git",
+    "directory": "mcp-franops"
+  }
+}

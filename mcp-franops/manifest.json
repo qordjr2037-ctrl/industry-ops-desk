@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "restaurant-ops-checklist-mcp",
+  "display_name": "FranOps — Restaurant Opening/Closing Checklists, Temp Audits & Bilingual Training MCP",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for restaurants & multi-unit operators: English/Spanish shift checklists, cooler/hot-hold temperature audits, and role-based onboarding quizzes.",
+  "author": {
+    "name": "FranOps",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-franops"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N107?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/restaurant-ops-checklist-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/restaurant-ops-checklist-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "build_shift_checklist",
+      "description": "Generate bilingual EN/ES restaurant opening, mid-shift, or closing checklists by role."
+    },
+    {
+      "name": "audit_temp_and_prep_compliance",
+      "description": "Audit cooler, freezer & hot-hold temperature logs and generate corrective actions."
+    },
+    {
+      "name": "generate_staff_training_quiz",
+      "description": "Generate a 5-question restaurant role readiness quiz for line cooks, servers, or shift leads."
+    }
+  ]
+}

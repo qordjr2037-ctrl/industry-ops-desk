@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/restaurant-ops-checklist-mcp",
+  "title": "FranOps — Restaurant Opening/Closing Checklists, Temp Audits & Training MCP",
+  "description": "Bilingual EN/ES restaurant opening/closing checklists, cooler/hot-hold temp audits & staff training quiz MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-franops"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/restaurant-ops-checklist-mcp-v1.0.0/restaurant-ops-checklist-mcp-1.0.0.mcpb",
+      "fileSha256": "7af5d222eaa496cc7a49eecb5c98903d7e6f57515602e18fb3b730a538092d41",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

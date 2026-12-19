@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Restaurant Opening/Closing Checklist &amp; Temp Log Builder (EN/ES) — FranOps</title>
+<meta name="description" content="100% browser-side bilingual English/Spanish restaurant opening &amp; closing checklist generator, cooler/hot-hold temp log auditor &amp; printable staff training quiz.">
+<style>
+  :root{--bg:#120f0c;--card:#1c1713;--ink:#f5efe8;--muted:#b9aa9a;--acc:#e67e22;--ok:#2ecc71;--bad:#ff5d73;--line:#332a22}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#14100d;color:var(--ink);font-size:14px}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .item input[type=checkbox]{width:18px;height:18px;margin-top:3px}
+  .es{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+  .pass{background:#123822;color:var(--ok)} .alert{background:#3d151d;color:var(--bad)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button,.cta{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}
+  .primary{background:var(--acc);color:#fff}
+  .ghost{background:#29211b;color:var(--ink);border:1px solid var(--line)}
+  .cta-box{margin-top:24px;background:linear-gradient(135deg,#2b1d12,#1a1410);border:1px solid #6b4322;border-radius:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Restaurant Opening &amp; Closing Checklist + Temp Log Builder (EN / ES)</h1>
+  <p class="sub">Zero-signup, mobile-ready bilingual shift checklists &amp; cooler/hot-hold temperature auditor for independent restaurants. Built by <strong>FranOps</strong>.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">1. Shift &amp; Role Settings</h2>
+      <label>Store / Restaurant Name<input id="store" type="text" value="Oak &amp; Ember Kitchen"></label>
+      <label>Shift<select id="shift"><option value="opening">Opening</option><option value="midshift">Mid-Shift</option><option value="closing">Closing</option></select></label>
+      <label>Role<select id="role"><option value="line_cook">Line Cook</option><option value="server">Server / FOH</option><option value="shift_lead">Shift Lead</option></select></label>
+      <label>Language<select id="lang"><option value="bi">Bilingual (English + Español)</option><option value="en">English Only</option></select></label>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">2. Equipment Temp Log Check (°F)</h2>
+      <label>Walk-in Cooler (°F, target &le; 41°F)<input id="tCooler" type="number" value="38"></label>
+      <label>Prep Rail (°F, target &le; 41°F)<input id="tRail" type="number" value="40"></label>
+      <label>Reach-in Freezer (°F, target &le; 0°F)<input id="tFreezer" type="number" value="-2"></label>
+      <label>Hot Hold / Steam Well (°F, target &ge; 135°F)<input id="tHot" type="number" value="142"></label>
+      <div id="tempStatus" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 style="margin:0 0 8px;font-size:18px" id="listTitle">Opening Checklist</h2>
+    <div id="list"></div>
+    <div class="btn-row">
+      <button class="primary" id="shareBtn">Copy Shareable Staff Link (#r=)</button>
+      <button class="ghost" id="printBtn">Print / Save PDF</button>
+      <span id="msg" style="color:var(--ok);font-size:13px;align-self:center"></span>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h2 style="margin:0 0 6px;font-size:19px">Connect Square for Restaurants &mdash; stop chasing paper clipboards.</h2>
+    <p style="margin:0 0 14px;color:var(--muted)"><strong>FranOps</strong> syncs your Square catalog, staff roles &amp; shifts to send automatic mobile QR checklists, bilingual training quizzes, and missed-temp owner alerts — <strong>$149/mo per store</strong>.</p>
+    <a class="cta primary" id="polarCta" href="https://4eok.185.8.106.224.sslip.io/h/N107?utm_source=gh-pages&utm_medium=webtool&utm_campaign=restaurant-ops" target="_blank" rel="noopener">Start FranOps ($149/mo) &rarr;</a>
+    <a class="cta ghost" style="margin-left:8px" href="https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-franops" target="_blank" rel="noopener">Install Claude Desktop MCP (.mcpb)</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
+  function sendBeaconPlain(ev, extra){
+    try{
+      const payload = JSON.stringify(Object.assign({p:'/h/N107',e:ev,d:'restaurant-ops-checklist',a:'gh-pages',r:document.referrer||''}, extra||{}));
+      if(navigator.sendBeacon){ navigator.sendBeacon(BEACON, payload); }
+      else { fetch(BEACON,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload}); }
+    }catch(_){}
+  }
+
+  const DATA = {
+    opening:{
+      line_cook:[
+        ['Verify walk-in cooler <= 41°F and freezer <= 0°F; log readings.','Verificar enfriador <= 41°F y congelador <= 0°F; registrar temperaturas.'],
+        ['Sanitize prep tables, set sanitizer buckets (200-400 ppm) and test strips.','Desinfectar mesas de preparación y preparar cubetas de desinfectante.'],
+        ['Audit FIFO date labels on sauces, proteins & produce; discard expired items.','Revisar etiquetas FIFO en salsas, proteínas y verduras; desechar vencidos.'],
+        ['Preheat grill, fryers & ovens; confirm hood ventilation active.','Precalentar plancha, freidoras y hornos; confirmar ventilación activa.'],
+        ['Stock line pans to par and print day-dot prep labels.','Abastecer recipientes de línea al nivel estándar e imprimir etiquetas.']
+      ],
+      server:[
+        ['Inspect dining room tables, chairs and restrooms for cleanliness.','Inspeccionar mesas, sillas y baños para confirmar limpieza.'],
+        ['Boot Square POS terminals, verify receipt paper, card readers & float.','Encender terminales Square POS, verificar papel, lectores y fondo de caja.'],
+        ['Confirm 86d items, daily specials & allergen sheet with kitchen lead.','Confirmar platillos agotados (86), especiales y hoja de alérgenos.'],
+        ['Restock silverware rollups, napkins, condiments & ice bins.','Reabastecer cubiertos, servilletas, condimentos y depósitos de hielo.']
+      ],
+      shift_lead:[
+        ['Review Square Team schedule & timecards; confirm all opening roles clocked in.','Revisar horarios en Square Team; confirmar asistencia de apertura.'],
+        ['Audit cold/freezer temp log and sign off pre-open readiness.','Auditar registro de temperaturas y aprobar apertura.'],
+        ['Run 3-min pre-shift huddle (86s, catering orders, target ticket time).','Realizar junta de 3 min (agotados, pedidos grandes, tiempo meta).']
+      ]
+    },
+    midshift:{
+      line_cook:[
+        ['Log 2 PM cold-rail & hot-hold (>= 135°F) temperatures.','Registrar temperaturas de las 2 PM en línea fría y caliente (>= 135°F).'],
+        ['Swap sanitizer buckets, wipe line surfaces & sweep cook line.','Cambiar cubetas de desinfectante, limpiar superficies y barrer línea.'],
+        ['Restock dinner rush backup pans & verify prep labels.','Reabastecer respaldos para cena y verificar etiquetas.']
+      ],
+      server:[
+        ['Refresh restrooms, bussing tubs & drink stations before dinner rush.','Limpiar baños, tinas de platos y estación de bebidas antes de cena.'],
+        ['Sync handoff notes on open tabs & table turns with incoming servers.','Entregar notas de cuentas abiertas y mesas al siguiente turno.']
+      ],
+      shift_lead:[
+        ['Check labor % vs sales in Square POS & manage staggered breaks.','Revisar mano de obra vs ventas en Square POS y gestionar descansos.'],
+        ['Audit mid-shift temp log & resolve any flagged corrective actions.','Auditar temperaturas de medio turno y resolver acciones correctivas.']
+      ]
+    },
+    closing:{
+      line_cook:[
+        ['Cover, label (item, date, initials) & store all line items in walk-in.','Cubrir, etiquetar (producto, fecha, iniciales) y guardar en enfriador.'],
+        ['Shut off fryers, grill & gas valves; clean hood baffles & grease traps.','Apagar freidoras, parrilla y válvulas; limpiar filtros y trampas.'],
+        ['Scrub prep tables, deck-brush & squeegee kitchen floor.','Tallar mesas de preparación, cepillar y secar piso de cocina.']
+      ],
+      server:[
+        ['Close open checks, run Square POS shift closeout & verify tip log.','Cerrar cuentas abiertas, ejecutar cierre en Square POS y verificar propinas.'],
+        ['Empty trash, sanitize drink nozzles & wipe POS screens.','Vaciar basura, desinfectar boquillas y limpiar pantallas POS.']
+      ],
+      shift_lead:[
+        ['Verify all staff clocked out in Square Team & secure cash deposit.','Verificar salida en Square Team y asegurar depósito en caja fuerte.'],
+        ['Walk dining room, kitchen & back door locks; arm alarm.','Revisar salón, cocina y cerraduras traseras; activar alarma.']
+      ]
+    }
+  };
+
+  const ids = ['store','shift','role','lang','tCooler','tRail','tFreezer','tHot'];
+  const el = Object.fromEntries(ids.map(k => [k, document.getElementById(k)]));
+
+  function loadHash(){
+    const m = location.hash.match(/#r=([A-Za-z0-9_-]+)/);
+    if(!m) return;
+    try{
+      const d = JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));
+      ids.forEach(k => { if(d[k] !== undefined) el[k].value = d[k]; });
+    }catch(_){}
+  }
+  function makeHash(){
+    const d = Object.fromEntries(ids.map(k => [k, el[k].value]));
+    return '#r=' + btoa(JSON.stringify(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function render(){
+    const sh = el.shift.value, rl = el.role.value, bi = el.lang.value === 'bi';
+    document.getElementById('listTitle').textContent = `${el.store.value || 'Store'} — ${sh.toUpperCase()} (${rl.replace('_',' ')})`;
+    document.getElementById('list').innerHTML = DATA[sh][rl].map(([en,es],i) =>
+      `<label class="item"><input type="checkbox"><span><strong>${i+1}.</strong> ${en}${bi?`<span class="es">${es}</span>`:''}</span></label>`
+    ).join('');
+
+    const checks = [
+      ['Walk-in Cooler', +el.tCooler.value, v => v <= 41, '<=41°F'],
+      ['Prep Rail', +el.tRail.value, v => v <= 41, '<=41°F'],
+      ['Freezer', +el.tFreezer.value, v => v <= 0, '<=0°F'],
+      ['Hot Hold', +el.tHot.value, v => v >= 135, '>=135°F']
+    ];
+    const fails = checks.filter(([,,fn],idx) => !fn(checks[idx][1]));
+    document.getElementById('tempStatus').innerHTML = fails.length === 0
+      ? '<span class="pill pass">ALL 4 TEMP LOGS PASS</span>'
+      : `<span class="pill alert">${fails.length} ALERT(S): ${fails.map(f=>`${f[0]} ${f[1]}°F (${f[3]})`).join(', ')}</span>`;
+  }
+
+  ids.forEach(k => el[k].addEventListener('input', render));
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const u = location.origin + location.pathname + makeHash();
+    history.replaceState(null, '', makeHash());
+    navigator.clipboard && navigator.clipboard.writeText(u);
+    document.getElementById('msg').textContent = 'Shareable staff link (#r=) copied!';
+    sendBeaconPlain('share_link');
+  });
+  document.getElementById('printBtn').addEventListener('click', () => { sendBeaconPlain('print_checklist'); window.print(); });
+  document.getElementById('polarCta').addEventListener('click', () => sendBeaconPlain('cta_click'));
+
+  loadHash();
+  render();
+  sendBeaconPlain('pageview');
+})();
+</script>
+</body>
+</html>
