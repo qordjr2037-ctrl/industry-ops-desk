@@ -44,7 +44,7 @@
 </script>
 </head>
 <body>
-<div class="top-cta" style="background:#0c2340;border-bottom:1px solid #1e3a5f;padding:10px 16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;color:#e8eefc">Need automated production delivery? <a href="#order-now" onclick="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta_click',d:1000,a:1,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}" style="color:#38bdf8;font-weight:700;text-decoration:underline;margin-left:6px">1-Click Order (1 Free Run or US$ 490/mo) &rarr;</a></div>
+<div class="top-cta" style="background:#0c2340;border-bottom:1px solid #1e3a5f;padding:10px 16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;color:#e8eefc">Need automated production delivery? <a href="#order-now" onclick="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta_click',d:1000,a:1,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}" style="color:#38bdf8;font-weight:700;text-decoration:underline;margin-left:6px">1-Click Order (1 Free Run or US$ 490/mo) &rarr;</a></div>
 
 <div class="wrap">
   <h1>Shopify → Google Merchant Center Feed Fixer</h1>
@@ -57,7 +57,7 @@ SKU-101,FREE SHIPPING BEST SELLER RUNNING SHOES,Lightweight shoe,https://store.e
 SKU-102,Trail Running Shoes Waterproof Men Size 10,Durable waterproof trail running shoes with Vibram outsole and breathable mesh upper for long distance runs.,https://store.example/p/102,https://store.example/i/102.jpg,129.00 USD,in_stock,RidgePeak,0194252096123</textarea>
     <div class="row">
       <button id="runBtn">Audit GMC Feed</button>
-      <button id="shareBtn" class="sec">Copy Shareable Audit Link (#r=)</button>
+      <button id="shareBtn" class="sec">Copy Shareable Audit Link (#r=)</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
       <span id="shareMsg" class="muted"></span>
     </div>
   </div>
@@ -185,16 +185,16 @@ document.getElementById("shareBtn").addEventListener("click", ()=>{
   }
   runAudit();
 
-navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"load",d:0,a:0,r:document.referrer.slice(0,200)}));var _t=Date.now(),_a=0,_n=0;["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){addEventListener(ev,function(){_a++;if(_a===1)setTimeout(function(){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"act",d:Date.now()-_t,a:_a,r:document.referrer.slice(0,200)}))}catch(x){}},1500)},{passive:true})});addEventListener("pagehide",function(){if(!_n){_n=1;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"hide",d:Date.now()-_t,a:_a,r:document.referrer.slice(0,200)}))}catch(x){}}});
+navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"load",d:0,a:0,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}));var _t=Date.now(),_a=0,_n=0;["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){addEventListener(ev,function(){_a++;if(_a===1)setTimeout(function(){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"act",d:Date.now()-_t,a:_a,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}))}catch(x){}},1500)},{passive:true})});addEventListener("pagehide",function(){if(!_n){_n=1;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:"hide",d:Date.now()-_t,a:_a,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}))}catch(x){}}});
 })();
 </script>
-<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/gmc-feed-fix/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
+<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/gmc-feed-fix/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
 
 <!-- VA_1CLICK_ORDER_FORM_N101 -->
 <section id="order-now" style="margin:24px auto;max-width:960px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · Merchant Center Feed Auto-Fix</h2>
   <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 490/mo).</p>
-  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N101/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N101/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Product Feed CSV / XML Snippet *</label><textarea name="feed" rows="2" maxlength="6000" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">id,title,gtin,price,availability
@@ -216,7 +216,7 @@ SKU-101,Leather Wallet,,49.00 USD,in_stock</textarea></div><div style="margin:8p
   var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
   function sendB(ev){
     try {
-      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
       if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
       else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
     } catch(_) {}
@@ -243,6 +243,22 @@ SKU-101,Leather Wallet,,49.00 USD,in_stock</textarea></div><div style="margin:8p
   });
   window.addEventListener("pagehide", onHide);
 })();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### Google Merchant Center (GMC) Feed Disapproval Auditor — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [Google Merchant Center (GMC) Feed Disapproval Auditor](https://qordjr2037-ctrl.github.io/industry-ops-desk/gmc-feed-fix/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
 </script>
 </body>
 </html>
