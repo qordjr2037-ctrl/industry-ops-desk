@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "call-center-qa-mcp",
+  "display_name": "CallScore QA — Home Service Call-Center QA & CSR Coach MCP",
+  "version": "1.0.0",
+  "description": "Offline home-service call-center QA MCP server: scores HVAC/plumbing booking transcripts with quoted evidence, classifies lost calls, and builds CSR coaching cards.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/O112?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/call-center-qa-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/call-center-qa-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_booking_call",
+      "description": "Score an HVAC/plumbing/electrical booking call transcript on a 5-point CSR scorecard with quoted evidence and BOOKED/LOST status."
+    },
+    {
+      "name": "generate_csr_coaching_card",
+      "description": "Build a CSR coaching card with 2 strengths, 2 misses, and 1 verbatim line to practice."
+    },
+    {
+      "name": "audit_lost_call_reasons",
+      "description": "Group unbooked call summaries by lost driver and output recovery callback scripts."
+    }
+  ]
+}

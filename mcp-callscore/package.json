@@ -1,0 +1,13 @@
+{
+  "name": "call-center-qa-mcp",
+  "version": "1.0.0",
+  "description": "Offline home-service call-center QA MCP server: score HVAC/plumbing booking calls, classify lost-call reasons, and generate CSR coaching cards.",
+  "license": "MIT",
+  "bin": {
+    "call-center-qa-mcp": "bin/call-center-qa-mcp.js"
+  },
+  "keywords": ["mcp", "call-center", "call-qa", "hvac", "plumbing", "csr-coaching", "home-services"],
+  "engines": {
+    "node": ">=18"
+  }
+}

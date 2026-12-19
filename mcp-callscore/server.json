@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/call-center-qa-mcp",
+  "title": "CallScore QA \u2014 Home Service Call-Center QA & CSR Coach MCP",
+  "description": "Offline HVAC/plumbing call-center QA MCP: booking scorecards, lost-call audits & CSR coaching.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-callscore"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/call-center-qa-mcp-v1.0.0/call-center-qa-mcp-1.0.0.mcpb",
+      "fileSha256": "76271608374d4fb0f82e80e9556adef59702be16e4f8e9b15325c79082d134c3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
