@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Freight Broker Rate Confirmation Checklist, Detention Notice &amp; Double-Brokering Template (2026)</title>
+<meta name="description" content="Copy-paste freight broker rate confirmation clauses, shipper detention/TONU notice templates, and double-brokering verification checklist. Powered by LoadDesk.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/industry-ops-desk/freight-broker-rate-confirmation-template/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What clauses must every freight broker rate confirmation include?","acceptedAnswer":{"@type":"Answer","text":"Every rate confirmation should include a strict no-double-brokering clause, exact detention free-time and hourly rate/cap, TONU rate, reefer temperature setpoint (continuous vs cycle), and a signed POD deadline."}},{"@type":"Question","name":"How can freight brokers catch double-brokering and ELD GPS spoofing before pickup?","acceptedAnswer":{"@type":"Answer","text":"Verify carrier MC/DOT against FMCSA SAFER, flag free Gmail/Yahoo dispatch domains, verify driver callback phone matches FMCSA records, and check implied speed between ELD pings (>85 mph flags GPS spoofing)."}}]}</script>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:24px;color:#e8eefc;background:#0b1020;line-height:1.6}
+  .top-cta{background:linear-gradient(135deg,#172554,#1e1b4b);border:1px solid #3b82f6;color:#fff;padding:13px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:14px}
+  .top-cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;white-space:nowrap}
+  h1{font-size:1.65rem;margin:0 0 8px}
+  .sub{color:#97a7cc;margin:0 0 20px}
+  .card{background:#121933;border:1px solid #253159;border-radius:12px;padding:18px;margin-bottom:16px}
+  pre{background:#090e1d;border:1px solid #253159;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+  button{background:#3b82f6;color:#fff;border:0;padding:8px 14px;border-radius:7px;font-weight:600;cursor:pointer;font-size:13px}
+  a{color:#60a5fa}
+</style>
+</head>
+<body>
+<div class="top-cta">
+  <div><b>LoadDesk 24/7 AI Dispatch</b> &mdash; Automate carrier check-calls, ELD GPS spoofing detection &amp; live shipper ETAs (Alvys + Samsara).</div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-tpl-freight&amp;utm_medium=seo&amp;utm_campaign=top_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Trial &rarr;</a>
+</div>
+
+<h1>Free Freight Broker Rate Confirmation &amp; Detention Notice Templates</h1>
+<p class="sub">Copy-paste clauses that prevent double-brokering, margin leaks, and disputed detention bills — or <a href="https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/">run the free interactive Rate Con, Detention &amp; GPS Spoofing Auditor</a>.</p>
+
+<div class="card">
+  <h2>1. Mandatory Rate Confirmation Protective Clauses</h2>
+  <pre id="t1">NO DOUBLE BROKERING: Carrier shall not re-broker, co-broker, subcontract, or assign this shipment without prior written consent from Broker. Violation forfeits all freight charges.
+DETENTION: 2 hours free time at pickup and delivery (on-time arrival required). $75/hr billed in 15-min increments, capped at $500/stop. Carrier must notify Broker 30 minutes prior to entering detention and submit signed in/out times on BOL.
+TONU: $250 if canceled within 4 hours of scheduled pickup after driver is dispatched.
+REEFER SETPOINT: Maintain continuous {{temp_f}}°F; pre-cool trailer prior to loading and verify pulp temperature on BOL.
+POD DEADLINE: Clean signed POD + lumper receipts due within 48 hours of delivery to billing@yourbrokerage.com.</pre>
+  <button onclick="copyTpl('t1',this)">Copy Rate Con Clauses</button>
+</div>
+
+<div class="card">
+  <h2>2. Shipper Detention &amp; Accessorial Notice Email Template</h2>
+  <pre id="t2">Subject: Accessorial / Detention Notice — Load {{load_id}} ({{stop_type}})
+
+Hi {{shipper_name}},
+Our carrier arrived on time for Load {{load_id}} at {{facility_name}} (In: {{in_time}}, Out: {{out_time}} — total dwell {{wait_hours}} hrs).
+Per our rate agreement (2 hrs free time @ $75/hr):
+- Billable Detention: {{billable_hrs}} hrs = ${{detention_usd}}
+- Lumper Receipt (attached): ${{lumper_usd}}
+- Total Accessorials Requested: ${{total_usd}}
+
+Please confirm approval so we can issue an updated invoice and keep the carrier moving on schedule. Signed BOL with in/out timestamps attached.</pre>
+  <button onclick="copyTpl('t2',this)">Copy Detention Notice</button>
+</div>
+
+<div class="card">
+  <h2>3. 60-Second Double-Brokering &amp; ELD Spoofing Pre-Dispatch Checklist</h2>
+  <ul>
+    <li><b>MC/USDOT Check:</b> Active Common/Contract authority &ge; 90 days on FMCSA SAFER, zero recent address/phone flips.</li>
+    <li><b>Domain Check:</b> Flag free email domains (<code>gmail.com</code>, <code>yahoo.com</code>) — call back using the phone number listed on FMCSA SAFER, never the email signature.</li>
+    <li><b>ELD Telemetry Check:</b> Flag ELD ping gaps &ge; 4 hours or implied speed &gt; 85 mph between pings (strong GPS spoofing / substituted truck signal).</li>
+    <li><b>Rate Math Check:</b> Verify Linehaul + Fuel Surcharge = Stated Total and brokerage margin &ge; 10%.</li>
+  </ul>
+</div>
+
+<div class="top-cta">
+  <div><b>Audit your next load automatically:</b> Run the free offline Rate Con + Detention + GPS Spoofing Calculator or start LoadDesk.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="https://qordjr2037-ctrl.github.io/freight-broker-dispatch-mcp/" style="background:#38bdf8;color:#0f172a">Open Free Freight Auditor</a>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N114?utm_source=gh-tpl-freight&amp;utm_medium=seo&amp;utm_campaign=bottom_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start LoadDesk Trial &rarr;</a>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#97a7cc"><a href="../">All 19 Industry Ops Tools</a> &middot; <a href="../shopify-support-triage-vs-gorgias-zendesk/">Shopify Support Macros</a> &middot; <a href="../qbo-ap-bill-import-csv-template/">QuickBooks Online Bill CSV Template</a></p>
+
+<script>
+function copyTpl(id, btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  if(window.__vaBeacon) window.__vaBeacon('copy_template');
+  var old=btn.textContent; btn.textContent='Copied!'; setTimeout(function(){btn.textContent=old},1800);
+}
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qordjr2037-ctrl.github.io/industry-ops-desk/sitemap.xml
