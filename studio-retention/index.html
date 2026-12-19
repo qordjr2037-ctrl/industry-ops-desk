@@ -110,8 +110,11 @@ Hannah Ortiz,hannah@example.com,45,0,219,7,2</textarea>
 
 <script>
 const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
-function ping(ev){try{new Image().src=BEACON+'?h=N116&e='+encodeURIComponent(ev)+'&src=gh-studiodesk&t='+Date.now();}catch(e){}}
-ping('webtool_load');
+const _t0 = Date.now(); let _act = 0, _hid = 0;
+function ping(ev){try{navigator.sendBeacon(BEACON,JSON.stringify({p:'gh:'+location.pathname+location.search,e:ev,d:Date.now()-_t0,a:_act,r:document.referrer.slice(0,200)}));}catch(e){}}
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{_act++;if(_act===1)setTimeout(()=>ping('act'),1500);},{passive:true}));
+addEventListener('pagehide',()=>{if(!_hid){_hid=1;ping('hide');}});
+ping('load');
 
 let lastSummary = null;
 function runAudit(){
