@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/ats-applicant-screening-mcp",
+  "title": "ScreenFirst \u2014 ATS Applicant Screening & Interview Rubric MCP",
+  "description": "Offline Greenhouse/Ashby/Lever applicant evidence matrix, interview rubric & scheduling MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-ats-screening"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/ats-applicant-screening-mcp-v1.0.0/ats-applicant-screening-mcp-1.0.0.mcpb",
+      "fileSha256": "99701341fc61915a8b4af48e77027c8a4a50bb4049a10c1519bbe0a5f9fa8d63",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

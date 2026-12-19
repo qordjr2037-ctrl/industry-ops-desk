@@ -1,0 +1,14 @@
+{
+  "name": "ats-applicant-screening-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for Greenhouse/Ashby/Lever recruiting teams: NYC AEDT-safe applicant evidence screening, structured interview rubrics & candidate scheduling messages (ScreenFirst).",
+  "bin": {
+    "ats-applicant-screening-mcp": "bin/ats-applicant-screening-mcp.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "directory": "mcp-ats-screening"
+  }
+}

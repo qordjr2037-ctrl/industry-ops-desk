@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "ats-applicant-screening-mcp",
+  "display_name": "ScreenFirst — ATS Applicant Screening & Interview Rubric MCP",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for Greenhouse, Ashby & Lever recruiting teams: NYC AEDT-safe applicant evidence matrix, structured interview rubrics & candidate scheduling messages.",
+  "author": {
+    "name": "ScreenFirst",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-ats-screening"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K110?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/ats-applicant-screening-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/ats-applicant-screening-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "screen_applicant_evidence",
+      "description": "Build an NYC AEDT & EU AI Act-safe evidence matrix mapping job requirements to resume excerpts without automated pass/fail scoring."
+    },
+    {
+      "name": "generate_interview_rubric",
+      "description": "Generate structured interview questions, probes, and 1-4 scorecard anchors by role, seniority, and stage."
+    },
+    {
+      "name": "draft_candidate_message",
+      "description": "Draft ready-to-send Greenhouse, Ashby, or Lever candidate scheduling, reschedule, prep, or update messages."
+    }
+  ]
+}
