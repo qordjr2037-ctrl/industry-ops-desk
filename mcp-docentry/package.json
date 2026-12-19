@@ -1,0 +1,16 @@
+{
+  "name": "po-entry-quickbooks-mcp",
+  "version": "1.0.0",
+  "description": "Offline wholesale purchase-order parser, line-item math & price-variance validator, and QuickBooks Online estimate CSV formatter MCP server.",
+  "license": "MIT",
+  "bin": {
+    "po-entry-quickbooks-mcp": "bin/po-entry-quickbooks-mcp.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk.git",
+    "directory": "mcp-docentry"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K103?utm_source=mcp-registry&utm_medium=package",
+  "keywords": ["mcp", "purchase-order", "quickbooks", "wholesale", "po-entry", "docentry"]
+}

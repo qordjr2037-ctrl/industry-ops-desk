@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "po-entry-quickbooks-mcp",
+  "display_name": "DocEntry — Purchase Order to QuickBooks Estimate MCP",
+  "version": "1.0.0",
+  "description": "Offline wholesale PO-to-QuickBooks MCP server: parses raw purchase orders, validates line-item math & price variances, and exports QuickBooks Online Estimate CSV.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K103?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/po-entry-quickbooks-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/po-entry-quickbooks-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "parse_purchase_order",
+      "description": "Parse raw customer purchase order text into structured header and line items."
+    },
+    {
+      "name": "validate_po_line_items",
+      "description": "Validate PO line-item math, duplicate SKUs/POs, and price-list variances."
+    },
+    {
+      "name": "format_quickbooks_estimate_csv",
+      "description": "Export QuickBooks Online Estimate CSV rows and customer acknowledgement email draft."
+    }
+  ]
+}

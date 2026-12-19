@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/po-entry-quickbooks-mcp",
+  "title": "DocEntry \u2014 Purchase Order to QuickBooks Estimate MCP",
+  "description": "Offline wholesale PO parser, math/price validator & QuickBooks Online estimate CSV formatter.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-docentry"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/po-entry-quickbooks-mcp-v1.0.0/po-entry-quickbooks-mcp-1.0.0.mcpb",
+      "fileSha256": "189bbf0b6b474d59b476d1bc4962eeb7b21e29f13c070a0c2b6572b5aedb564f",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
