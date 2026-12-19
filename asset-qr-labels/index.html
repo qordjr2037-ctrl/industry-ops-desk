@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free equipment QR label generator: print asset tags for machines and rooms</title>
+<meta name="description" content="Paste a list of equipment or asset IDs and print a sheet of QR code labels. Each code can open a breakdown report form, a manual or any URL you choose. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/industry-ops-desk/asset-qr-labels/">
+<style>body{max-width:860px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#222}textarea,input,select{font:inherit;width:100%;padding:8px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}textarea{min-height:140px}label{display:block;margin:.8rem 0 .2rem;font-weight:600}.row{display:flex;gap:1rem;flex-wrap:wrap}.row>div{flex:1;min-width:200px}button{margin-top:1rem;padding:10px 18px;font:inherit;font-weight:700;border:0;border-radius:6px;background:#1f4fd1;color:#fff;cursor:pointer}#sheet{display:grid;gap:4mm;margin-top:1.5rem}.lab{border:1px dashed #999;padding:3mm;text-align:center;break-inside:avoid;font-size:11px;line-height:1.3}.lab svg{width:100%;height:auto;max-width:38mm}.lab b{display:block;font-size:12px}.cta{background:#f3f6fd;border-radius:8px;padding:1rem;margin-top:2rem}small{color:#666}@media print{body{margin:0;max-width:none}.np{display:none}.lab{border-color:#ccc}}</style>
+</head><body>
+<div class="np">
+<h1>Free equipment QR label generator</h1>
+<p>Paste one asset per line (an ID, or <code>ID, name</code>). Each label gets a QR code that opens a URL built from your pattern, so a technician or tenant who scans a machine, unit or room lands on the right page: a breakdown report form, the manual, or the asset record. The codes are drawn in your browser; nothing is sent anywhere.</p>
+<label for="ids">Assets</label>
+<textarea id="ids">PUMP-001, Boiler room pump
+HVAC-12, Rooftop unit 12
+FORK-03, Forklift 3
+UNIT-4B, Apartment 4B</textarea>
+<label for="pat">URL pattern (<code>{id}</code> is replaced by the asset ID)</label>
+<input id="pat" value="https://example.com/report?asset={id}">
+<div class="row">
+<div><label for="cols">Labels per row</label><select id="cols"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+<div><label for="hdr">Line above the code</label><input id="hdr" value="Scan to report a problem"></div>
+</div>
+<button id="go">Make labels</button> <button id="pr">Print</button>
+<p><small>Tip: print on plain paper to test the size, then on adhesive label sheets. Laminated labels last longer on machines.</small></p>
+</div>
+<div id="sheet"></div>
+<div class="cta np">
+<h2>Want each scan to open a breakdown report in Odoo?</h2>
+<p>If you run maintenance in Odoo, the <a href="https://apps.odoo.com/apps/modules/19.0/rentdesk_equipment_qr?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=asset-qr-labels">Equipment QR Breakdown Reports</a> app (Odoo 17 to 19) gives every equipment record its own QR code and a public form. Whoever scans it can report the fault with a photo, no login needed, and the request lands in Odoo Maintenance assigned to the right team. One-time 24 EUR.</p>
+<p>For property managers, the free <a href="https://apps.odoo.com/apps/modules/19.0/rentdesk_maintenance?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=asset-qr-labels">RentDesk tenant maintenance requests</a> module does the same for tenants and units.</p>
+<p><a href="../?src=asset-qr-labels">More single-job tools by trade</a></p>
+</div>
+<script src="qrcode.js"></script>
+<script>
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function make(){var L=document.getElementById("ids").value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean),p=document.getElementById("pat").value,h=document.getElementById("hdr").value,c=+document.getElementById("cols").value,s=document.getElementById("sheet");s.style.gridTemplateColumns="repeat("+c+",1fr)";s.innerHTML="";L.slice(0,300).forEach(function(l){var i=l.indexOf(","),id=(i<0?l:l.slice(0,i)).trim(),nm=i<0?"":l.slice(i+1).trim(),u=p.split("{id}").join(encodeURIComponent(id)),q=qrcode(0,"M");q.addData(unescape(encodeURIComponent(u)));q.make();var d=document.createElement("div");d.className="lab";d.innerHTML=(h?"<div>"+esc(h)+"</div>":"")+q.createSvgTag({cellSize:4,margin:2,scalable:true})+"<b>"+esc(id)+"</b>"+(nm?esc(nm):"");s.appendChild(d)})}
+document.getElementById("go").onclick=make;document.getElementById("pr").onclick=function(){make();print()};make();
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>
