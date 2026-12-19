@@ -92,7 +92,7 @@ SKU-102,Trail Running Shoes Waterproof Men Size 10,Durable waterproof trail runn
     </div>
   </div>
 
-  <div id="out" class="card" style="display:none">
+  <div id="out" class="card">
     <div class="kpis">
       <div class="kpi"><span class="muted">Total SKUs</span><b id="kTotal">0</b></div>
       <div class="kpi"><span class="muted">Disapproval Risk</span><b id="kRisk" style="color:var(--bad)">0</b></div>
@@ -156,7 +156,12 @@ function parseCsv(text){
 }
 
 function runAudit(){
-  const raw = document.getElementById("csv").value;
+  var csvEl = document.getElementById("csv");
+  var raw = (csvEl.value || "").trim();
+  if(!raw){
+    raw = "id,title,description,link,image_link,price,availability,brand,gtin\nSKU-101,FREE SHIPPING BEST SELLER RUNNING SHOES,Lightweight shoe,https://store.example/p/101,https://store.example/i/101.jpg,89.99,available,,12345\nSKU-102,Trail Running Shoes Waterproof Men Size 10,Durable waterproof trail running shoes with Vibram outsole and breathable mesh upper for long distance runs.,https://store.example/p/102,https://store.example/i/102.jpg,129.00 USD,in_stock,RidgePeak,0194252096123";
+    csvEl.value = raw;
+  }
   const {headers, rows} = parseCsv(raw);
   if(!rows.length) return;
   let risk=0;

@@ -79,7 +79,7 @@ cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
 </div>
 </section>
 
-<section id="out" class="card" style="display:none">
+<section id="out" class="card">
 <h2>MRR Bridge &amp; Retention Summary</h2>
 <div class="kpi" id="kpis"></div>
 <table id="wf"></table>
@@ -100,7 +100,7 @@ cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
   function send(e){
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({
-        p:'gh:/industry-ops-desk/stripe-mrr/',e:e,d:Date.now()-t0,a:act,r:(document.referrer||'').slice(0,200)
+        p:'gh:/industry-ops-desk/stripe-mrr/',e:e,d:Date.now()-t0,a:act,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))
       }));
     }catch(x){}
   }
@@ -122,7 +122,11 @@ cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
     });
   }
   function calc(){
-    var rows=parseCsv(document.getElementById('csv').value);
+    var csvEl=document.getElementById('csv');
+    if(!(csvEl.value||'').trim()){
+      csvEl.value='customer_id,month,mrr,status,plan,cancel_reason\ncus_1,2026-09,299,active,pro,\ncus_2,2026-09,199,active,pro,\ncus_3,2026-09,99,active,starter,\ncus_1,2026-10,499,active,scale,\ncus_2,2026-10,0,canceled,pro,too_expensive\ncus_3,2026-10,99,active,starter,\ncus_4,2026-10,299,active,pro,\ncus_5,2026-10,0,unpaid,starter,payment_failed';
+    }
+    var rows=parseCsv(csvEl.value);
     var byM={},ms={};
     rows.forEach(function(r){
       var cid=r.customer_id||r.customer||r.email||'u';
@@ -208,7 +212,7 @@ cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
   var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
   function sendB(ev){
     try {
-      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
       if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
       else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
     } catch(_) {}
@@ -234,7 +238,6 @@ cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
     if (document.visibilityState === "hidden") onHide();
   });
   window.addEventListener("pagehide", onHide);
-  sendB("load");
 })();
 </script>
 <!-- VA-MOBILE-1TAP-BAR -->
