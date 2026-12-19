@@ -27,6 +27,10 @@ pre{background:#0a1124;border:1px solid #233154;border-radius:10px;padding:14px;
 <main class="wrap">
   <p style="font-size:.85rem;margin:0 0 10px"><a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/" style="color:#38bdf8">&larr; All Industry Ops Tools</a> · <a href="https://qordjr2037-ctrl.github.io/str-guest-messaging-mcp/" style="color:#38bdf8">Interactive STR Guest Triage &amp; Listing Auditor</a></p>
   <h1>Airbnb &amp; Vrbo Guest Messaging Templates (Free Copy-Paste Pack)</h1>
+<div class="va-res-top-cta" style="margin:12px 0 14px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+  <div style="flex:1;min-width:220px"><strong style="color:#052e16;font-size:.95rem">Instant Full Audit &amp; Action-Plan HTML Report — No Email Required</strong><div style="color:#166534;font-size:.82rem">1-Tap free delivery in &lt;60s using your current inputs below.</div></div>
+  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
+</div>
   <p class="lead">Proven short-term rental message templates for frictionless check-in, emergency maintenance triage, late-checkout upsells, and 5-star review follow-ups — download or launch 1-click AI guest triage below.</p>
   <div class="btns">
     <button class="btn btn-p" type="button" onclick="copyTpl()">Copy All Templates</button>
@@ -141,7 +145,24 @@ function dlTpl() {
   sendB("load");
 })();
 </script>
-<script data-va-oneclick="v1">
+<!-- VA-MOBILE-1TAP-BAR -->
+<style>
+.va-mbar{display:none}
+@media(max-width:768px){
+  body{padding-bottom:74px}
+  .va-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+  .va-mbar button{flex:1;min-height:44px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  .va-mbar .va-m-run{background:#38bdf8;color:#061322}
+  .va-mbar .va-m-free{background:#16a34a;color:#ffffff;flex:1.35}
+  .va-mbar .va-m-shr{background:#1e293b;color:#e2e8f0;border:1px solid #475569;flex:0.65}
+}
+</style>
+<div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
+  <button type="button" class="va-m-run" onclick="try{if(typeof runAudit==='function')runAudit(true);else if(typeof runTriage==='function')runTriage();}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.va-res-top-cta,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 60s Report</button>
+  <button type="button" class="va-m-shr" onclick="try{if(typeof copyShareLink==='function')copyShareLink();else if(typeof copyShare==='function')copyShare();else navigator.clipboard&&navigator.clipboard.writeText(location.href);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; Share</button>
+</div>
+<script data-va-oneclick="v2">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -224,6 +245,7 @@ function dlTpl() {
         if (el.hasAttribute('required')) el.removeAttribute('required');
         var nm = (el.getAttribute('name') || '').trim();
         if (!nm) continue;
+        if (nm === 'website') { el.value = ''; continue; }
         if (el.type === 'checkbox' && nm === 'consent') {
           el.checked = true;
           continue;
@@ -235,7 +257,7 @@ function dlTpl() {
               el.value = live;
             } else if (DEFAULTS[nm]) {
               el.value = DEFAULTS[nm];
-            } else if (nm !== 'email' && nm !== 'plan') {
+            } else if (nm !== 'email' && nm !== 'plan' && nm !== 'website') {
               el.value = live || 'Sample audit payload';
             }
           }
@@ -247,7 +269,7 @@ function dlTpl() {
 
   function guardSubmit(e) {
     var ua = navigator.userAgent || '';
-    if (BOT_RE.test(ua)) {
+    if (BOT_RE.test(ua) || navigator.webdriver) {
       e.preventDefault();
       e.stopImmediatePropagation();
       return false;

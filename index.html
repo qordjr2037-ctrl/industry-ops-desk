@@ -165,7 +165,7 @@
 </script>
 
   <p style="font-size:.88rem;margin:12px 0">Comparisons: <a href="./msp-documentation-vs-it-glue-hudu/" style="color:#38bdf8">MSPDocs vs IT Glue &amp; Hudu</a> &middot; <a href="./odoo-maintenance-cmms-vs-fiix-upkeep/" style="color:#38bdf8">Odoo Maintenance CMMS vs Fiix &amp; UpKeep</a></p>
-<script data-va-oneclick="v1">
+<script data-va-oneclick="v2">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -248,6 +248,7 @@
         if (el.hasAttribute('required')) el.removeAttribute('required');
         var nm = (el.getAttribute('name') || '').trim();
         if (!nm) continue;
+        if (nm === 'website') { el.value = ''; continue; }
         if (el.type === 'checkbox' && nm === 'consent') {
           el.checked = true;
           continue;
@@ -259,7 +260,7 @@
               el.value = live;
             } else if (DEFAULTS[nm]) {
               el.value = DEFAULTS[nm];
-            } else if (nm !== 'email' && nm !== 'plan') {
+            } else if (nm !== 'email' && nm !== 'plan' && nm !== 'website') {
               el.value = live || 'Sample audit payload';
             }
           }
