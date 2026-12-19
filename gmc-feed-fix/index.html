@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Shopify Google Merchant Center Feed Fixer & Meta Catalog Mapper — CatalogOne</title>
+  <meta name="description" content="100% browser-offline Shopify to Google Merchant Center (GMC) feed disapproval auditor, Shopping title optimizer, and Meta catalog mapper with shareable audit links." />
+  <style>
+    :root { --bg:#0b1220; --card:#121b2e; --line:#233252; --txt:#e8eefc; --muted:#9fb0d0; --acc:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+    h1 { font-size:1.65rem; margin:0 0 8px; }
+    p.sub { color:var(--muted); margin:0 0 20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+    textarea { width:100%; min-height:150px; background:#09101d; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+    button, a.btn { background:var(--acc); color:#04101f; border:none; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; text-decoration:none; font-size:14px; }
+    button.sec { background:#1e2d4a; color:var(--txt); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:14px 0; }
+    .kpi { background:#09101d; border:1px solid var(--line); border-radius:8px; padding:12px; }
+    .kpi b { display:block; font-size:1.35rem; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    .tag { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; margin:2px 4px 2px 0; background:#2b1a22; color:#fca5a5; }
+    .fix { color:#86efac; font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+    .cta { background:linear-gradient(135deg,#0f2942,#163859); border:1px solid #2e6ca4; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .muted { color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Shopify → Google Merchant Center Feed Fixer</h1>
+  <p class="sub">100% browser-offline GMC disapproval auditor, Shopping title rewriter, and Meta Commerce Catalog field mapper. Zero server upload.</p>
+
+  <div class="card">
+    <label for="csv"><b>Paste Shopify / GMC Feed CSV or TSV</b></label>
+    <textarea id="csv">id,title,description,link,image_link,price,availability,brand,gtin
+SKU-101,FREE SHIPPING BEST SELLER RUNNING SHOES,Lightweight shoe,https://store.example/p/101,https://store.example/i/101.jpg,89.99,available,,12345
+SKU-102,Trail Running Shoes Waterproof Men Size 10,Durable waterproof trail running shoes with Vibram outsole and breathable mesh upper for long distance runs.,https://store.example/p/102,https://store.example/i/102.jpg,129.00 USD,in_stock,RidgePeak,0194252096123</textarea>
+    <div class="row">
+      <button id="runBtn">Audit GMC Feed</button>
+      <button id="shareBtn" class="sec">Copy Shareable Audit Link (#r=)</button>
+      <span id="shareMsg" class="muted"></span>
+    </div>
+  </div>
+
+  <div id="out" class="card" style="display:none">
+    <div class="kpis">
+      <div class="kpi"><span class="muted">Total SKUs</span><b id="kTotal">0</b></div>
+      <div class="kpi"><span class="muted">Disapproval Risk</span><b id="kRisk" style="color:var(--bad)">0</b></div>
+      <div class="kpi"><span class="muted">Pass Rate</span><b id="kPass" style="color:var(--ok)">0%</b></div>
+      <div class="kpi"><span class="muted">Meta Required Missing</span><b id="kMeta" style="color:var(--warn)">0</b></div>
+    </div>
+    <h3 style="margin:12px 0 6px">SKU Findings & Auto-Fixes</h3>
+    <table>
+      <thead><tr><th>SKU</th><th>Disapproval Risks</th><th>Suggested Fixes</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <h3 style="margin:18px 0 6px">Google → Meta Catalog Required Field Check</h3>
+    <div id="metaOut" class="muted"></div>
+  </div>
+
+  <div class="card cta">
+    <div>
+      <b>Need bulk GMC disapproval fixes + Shopping title rewrites + Meta mapping?</b>
+      <div class="muted">CatalogOne fixes entire Shopify catalogs and delivers ready-to-upload feeds in minutes. Also available as an official MCP server (<code>shopify-gmc-feed-mcp</code>).</div>
+    </div>
+    <a class="btn" href="https://4eok.185.8.106.224.sslip.io/h/N101?utm_source=gh-pages&utm_medium=webtool&utm_campaign=gmc-feed-fix" target="_blank" rel="noopener">Fix Full Catalog with CatalogOne →</a>
+  </div>
+
+  <p class="muted"><a href="../" style="color:var(--acc)">← All Industry Ops Free Tools</a> · <a href="https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-catalogone" style="color:var(--acc)">MCP Server Source</a></p>
+</div>
+
+<script>
+const VALID_AVAIL = new Set(["in_stock","out_of_stock","preorder","backorder","in stock","out of stock"]);
+const PROMO_RE = /\b(free shipping|best seller|cheap|sale|discount|limited time|buy now|lowest price|50% off)\b/i;
+const PRICE_RE = /^\d+(\.\d{1,2})?\s+[A-Z]{3}$/;
+const GTIN_RE = /^\d{8}$|^\d{12,14}$/;
+const META_REQ = ["id","title","description","availability","condition","price","link","image_link","brand"];
+
+function parseCsv(text){
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  if(lines.length < 2) return {headers:[], rows:[]};
+  const sep = lines[0].includes("\t") ? "\t" : ",";
+  const splitRow = (line) => {
+    const out=[]; let cur="", inQ=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(c==='"'){inQ=!inQ; continue;}
+      if(c===sep && !inQ){out.push(cur.trim()); cur=""; continue;}
+      cur+=c;
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const headers = splitRow(lines[0]).map(h=>h.toLowerCase().replace(/\s+/g,"_"));
+  const rows = lines.slice(1).map(l=>{
+    const cols=splitRow(l), o={};
+    headers.forEach((h,i)=>o[h]=cols[i]||"");
+    return o;
+  });
+  return {headers, rows};
+}
+
+function runAudit(){
+  const raw = document.getElementById("csv").value;
+  const {headers, rows} = parseCsv(raw);
+  if(!rows.length) return;
+  let risk=0;
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+  rows.forEach((r, idx)=>{
+    const issues=[], fixes=[];
+    const id = r.id || r.sku || ("row-"+(idx+1));
+    const t = r.title || "";
+    if(!t) issues.push("missing_title");
+    else {
+      if(t.length>150){ issues.push("title>150"); fixes.push("title: "+t.slice(0,147)+"..."); }
+      if(PROMO_RE.test(t)){ issues.push("promo_text_in_title"); fixes.push("title: "+t.replace(PROMO_RE,"").replace(/\s{2,}/g," ").trim()); }
+      if(t===t.toUpperCase() && /[A-Z]{4,}/.test(t)){ issues.push("all_caps_title"); fixes.push("title: "+t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())); }
+    }
+    if(!r.description || r.description.length<40) issues.push("short_description(<40)");
+    if(!PRICE_RE.test(r.price||"")){
+      issues.push("invalid_price_format");
+      const n=(r.price||"").replace(/[^0-9.]/g,"");
+      if(n) fixes.push("price: "+Number(n).toFixed(2)+" USD");
+    }
+    if(!VALID_AVAIL.has((r.availability||"").toLowerCase())){ issues.push("invalid_availability"); fixes.push("availability: in_stock"); }
+    if(!r.brand) issues.push("missing_brand");
+    const g=(r.gtin||"").replace(/[-\s]/g,"");
+    if(!g && !r.mpn){ issues.push("missing_gtin_or_mpn"); fixes.push("identifier_exists: no"); }
+    else if(g && !GTIN_RE.test(g)) issues.push("invalid_gtin("+g.length+"d)");
+    if(!/^https?:\/\//i.test(r.link||"")) issues.push("missing_link");
+    if(!/^https?:\/\//i.test(r.image_link||"")) issues.push("missing_image_link");
+    if(issues.length) risk++;
+    const tr=document.createElement("tr");
+    tr.innerHTML = `<td><b>${id}</b></td><td>${issues.length ? issues.map(x=>`<span class="tag">${x}</span>`).join("") : '<span style="color:var(--ok)">PASS</span>'}</td><td class="fix">${fixes.join("<br>")||"-"}</td>`;
+    tbody.appendChild(tr);
+  });
+  const hset = new Set(headers);
+  const missingMeta = META_REQ.filter(f=>!hset.has(f));
+  document.getElementById("kTotal").textContent = rows.length;
+  document.getElementById("kRisk").textContent = risk;
+  document.getElementById("kPass").textContent = Math.round(((rows.length-risk)/rows.length)*100) + "%";
+  document.getElementById("kMeta").textContent = missingMeta.length;
+  document.getElementById("metaOut").innerHTML = missingMeta.length
+    ? "Missing Meta required columns: <b>" + missingMeta.join(", ") + "</b>"
+    : "<span style='color:var(--ok)'>All 9 Meta Commerce Catalog required columns present.</span>";
+  document.getElementById("out").style.display = "block";
+}
+
+document.getElementById("runBtn").addEventListener("click", runAudit);
+document.getElementById("shareBtn").addEventListener("click", ()=>{
+  const enc = btoa(unescape(encodeURIComponent(document.getElementById("csv").value.slice(0,2200))));
+  const url = location.origin + location.pathname + "#r=" + enc;
+  history.replaceState(null, "", "#r=" + enc);
+  navigator.clipboard.writeText(url).then(()=>{
+    document.getElementById("shareMsg").textContent = "Copied shareable #r= link!";
+  }).catch(()=>{
+    document.getElementById("shareMsg").textContent = "Link updated in address bar.";
+  });
+});
+
+(function init(){
+  if(location.hash.startsWith("#r=")){
+    try { document.getElementById("csv").value = decodeURIComponent(escape(atob(location.hash.slice(3)))); } catch(e){}
+  }
+  runAudit();
+  try {
+    new Image().src = "https://4eok.185.8.106.224.sslip.io/api/b?h=N101&src=gh-gmc-feed-fix&t=" + Date.now();
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/shopify-gmc-feed-mcp",
+  "title": "CatalogOne \u2014 Shopify GMC Feed Fix & Meta Mapper MCP",
+  "description": "Offline Shopify to Google Merchant Center disapproval audit, Shopping title fix & Meta mapper MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-catalogone"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/shopify-gmc-feed-mcp-v1.0.0/shopify-gmc-feed-mcp-1.0.0.mcpb",
+      "fileSha256": "3d6ccb209e55335d8e2f19b6dc3e7c783729547a37bc90aa3b79ecbe2631ab12",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

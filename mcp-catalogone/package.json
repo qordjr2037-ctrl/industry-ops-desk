@@ -1,0 +1,10 @@
+{
+  "name": "shopify-gmc-feed-mcp",
+  "version": "1.0.0",
+  "description": "Offline Shopify to Google Merchant Center feed disapproval auditor, Shopping title optimizer, and Meta catalog mapper MCP server.",
+  "bin": {
+    "shopify-gmc-feed-mcp": "bin/shopify-gmc-feed-mcp.js"
+  },
+  "license": "MIT",
+  "keywords": ["mcp", "shopify", "google-merchant-center", "gmc", "shopping-feed", "ecommerce"]
+}

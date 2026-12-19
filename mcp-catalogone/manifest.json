@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "shopify-gmc-feed-mcp",
+  "display_name": "CatalogOne — Shopify GMC Feed Fix & Meta Mapper MCP",
+  "version": "1.0.0",
+  "description": "Offline Shopify to Google Merchant Center feed disapproval auditor, Shopping title optimizer, and Meta Commerce Catalog field mapper MCP server.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N101?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/shopify-gmc-feed-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/shopify-gmc-feed-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_gmc_feed",
+      "description": "Audit Shopify/GMC CSV/TSV rows for disapproval risks (GTIN, price format, promo text, title length, availability) and return fixes."
+    },
+    {
+      "name": "optimize_shopping_title",
+      "description": "Generate a Google Shopping compliant title (<=150 chars, brand + product type + attributes, no promo words)."
+    },
+    {
+      "name": "map_gmc_to_meta_catalog",
+      "description": "Map Google Merchant Center headers to Meta Commerce Catalog required fields and list missing mandatory attributes."
+    }
+  ]
+}
