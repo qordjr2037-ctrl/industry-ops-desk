@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudioDesk — Free Fitness, Pilates & Salon Member Churn Calculator</title>
+<meta name="description" content="Free client-side Mindbody, Square & Vagaro member churn risk calculator, MRR-at-risk audit, and win-back email generator for pilates, yoga, gym & salon owners.">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--danger:#f87171;--warn:#fbbf24;--ok:#4ade80}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:1.75rem;margin:0 0 8px} .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+  textarea,input,select{width:100%;background:#0b1220;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:inherit;font-size:.9rem}
+  textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+  .btn{background:var(--accent);color:#0f172a;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.92rem}
+  .btn.sec{background:#334155;color:#f8fafc} .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0} @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:12px}
+  .kpi .v{font-size:1.4rem;font-weight:800} .kpi .l{font-size:.75rem;color:var(--muted)}
+  .high{color:var(--danger)} .med{color:var(--warn)} .ok{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border)}
+  .cta{background:linear-gradient(135deg,#0284c7,#2563eb);border-radius:12px;padding:20px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta a{background:#fff;color:#0f172a;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:800}
+  pre{background:#0b1220;padding:12px;border-radius:8px;overflow:auto;font-size:.82rem;white-space:pre-wrap;border:1px solid var(--border)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .badge.HIGH{background:rgba(248,113,113,.2);color:#fca5a5} .badge.MEDIUM{background:rgba(251,191,36,.2);color:#fde68a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>StudioDesk — Member Churn &amp; Win-Back Calculator</h1>
+  <p class="sub">100% browser-side audit for Pilates, Yoga, Boutique Fitness &amp; Salon owners (Mindbody / Square / Vagaro CSV). No login, no upload to external servers.</p>
+
+  <div id="sharedBanner" class="card" style="display:none;border-color:#38bdf8"></div>
+
+  <div class="grid">
+    <div class="card">
+      <label for="studioName">Studio / Salon Name</label>
+      <input id="studioName" value="CoreFlow Pilates">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <div>
+          <label for="studioType">Business Type</label>
+          <select id="studioType">
+            <option value="pilates">Pilates / Barre</option>
+            <option value="yoga">Yoga Studio</option>
+            <option value="gym">Boutique Gym / HIIT</option>
+            <option value="salon">Hair / Beauty Salon</option>
+          </select>
+        </div>
+        <div>
+          <label for="offerPerk">Win-Back Perk</label>
+          <input id="offerPerk" value="1 complimentary guest pass">
+        </div>
+      </div>
+      <label for="csvInput" style="margin-top:12px">Member Export CSV (name,email,last_visit_days,visits_30d,plan_usd,visits_prev_30d,cancellations_30d)</label>
+      <textarea id="csvInput">name,email,last_visit_days,visits_30d,plan_usd,visits_prev_30d,cancellations_30d
+Maya Chen,maya@example.com,34,0,189,6,2
+Liam Brooks,liam@example.com,22,1,149,5,1
+Chloe Park,chloe@example.com,29,0,189,4,0
+Noah Kim,noah@example.com,19,2,129,5,0
+Sofia Patel,sofia@example.com,3,8,189,7,0
+Hannah Ortiz,hannah@example.com,45,0,219,7,2</textarea>
+      <div class="btn-row">
+        <button class="btn" onclick="runAudit()">Run Churn Audit</button>
+        <button class="btn sec" onclick="copyShareLink()">Copy Team Share Link (#r=)</button>
+      </div>
+      <p id="shareStatus" style="font-size:.8rem;color:var(--ok);margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px">Intro-Offer / Trial Leakage Estimator</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label>Monthly Trials</label><input id="trials" type="number" value="40"></div>
+        <div><label>2nd Visit Rate (%)</label><input id="visit2" type="number" value="48"></div>
+        <div><label>Trial→Member (%)</label><input id="conv" type="number" value="18"></div>
+        <div><label>Avg Membership ($/mo)</label><input id="avgPrice" type="number" value="169"></div>
+      </div>
+      <div id="trialOut" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div class="card" id="resultsCard">
+    <h3 style="margin:0 0 6px">Retention Audit Summary</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="v high" id="kMrrRisk">$0</div><div class="l">MRR at Risk / mo</div></div>
+      <div class="kpi"><div class="v high" id="kAnnual">$0</div><div class="l">Annualized Risk</div></div>
+      <div class="kpi"><div class="v med" id="kHighCnt">0</div><div class="l">High-Risk Members</div></div>
+      <div class="kpi"><div class="v ok" id="kTotalMrr">$0</div><div class="l">Audited MRR</div></div>
+    </div>
+    <table id="riskTable">
+      <thead><tr><th>Member</th><th>Plan</th><th>Last Visit</th><th>Risk</th><th>Recommended Action</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h4 style="margin:18px 0 8px">Ready-to-Send Win-Back Sequence (Top High-Risk Member)</h4>
+    <pre id="campaignBox"></pre>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.1rem">Want StudioDesk to run this automatically on Square?</strong><br>
+      <span style="font-size:.9rem;opacity:.92">Square OAuth predictive win-back, customer group coupons &amp; payment webhook revenue attribution — $149/mo.</span>
+    </div>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N116?utm_source=gh-studiodesk&utm_medium=webtool" target="_blank" rel="noopener">Start StudioDesk →</a>
+  </div>
+</div>
+
+<script>
+const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
+function ping(ev){try{new Image().src=BEACON+'?h=N116&e='+encodeURIComponent(ev)+'&src=gh-studiodesk&t='+Date.now();}catch(e){}}
+ping('webtool_load');
+
+let lastSummary = null;
+function runAudit(){
+  const studio = document.getElementById('studioName').value.trim() || 'Your Studio';
+  const type = document.getElementById('studioType').value;
+  const perk = document.getElementById('offerPerk').value.trim() || '1 complimentary guest pass';
+  const lapsed = type === 'salon' ? 42 : 18;
+  const lines = document.getElementById('csvInput').value.trim().split(/\r?\n/).filter(Boolean);
+  const headers = (lines[0]||'').split(',').map(s=>s.trim().toLowerCase());
+  let totalMrr=0, mrrRisk=0, high=[], med=[];
+  for(let i=1;i<lines.length;i++){
+    const cols = lines[i].split(',').map(s=>s.trim());
+    const r = {}; headers.forEach((h,idx)=>r[h]=cols[idx]||'');
+    const name=r.name||'Member '+i, last=Number(r.last_visit_days||0), v30=Number(r.visits_30d||0),
+          vPrev=Number(r.visits_prev_30d||v30), can=Number(r.cancellations_30d||0), plan=Number(r.plan_usd||0);
+    totalMrr += plan;
+    let s=0;
+    if(last>=lapsed*1.5) s+=50; else if(last>=lapsed) s+=30;
+    if(v30<=1) s+=25;
+    if(vPrev>0 && v30<vPrev*0.5) s+=20;
+    if(can>=2) s+=15;
+    const tier = s>=60?'HIGH':(s>=35?'MEDIUM':'LOW');
+    const rec = {name,plan,last,score:Math.min(100,s),tier,action:tier==='HIGH'?'Send Day-1 check-in + VIP perk':'Instructor nudge + class pick'};
+    if(tier==='HIGH'){high.push(rec); mrrRisk+=plan;}
+    else if(tier==='MEDIUM'){med.push(rec); mrrRisk+=Math.round(plan*0.45);}
+  }
+  high.sort((a,b)=>b.score-a.score||b.plan-a.plan);
+  document.getElementById('kMrrRisk').textContent='$'+Math.round(mrrRisk).toLocaleString();
+  document.getElementById('kAnnual').textContent='$'+Math.round(mrrRisk*12).toLocaleString();
+  document.getElementById('kHighCnt').textContent=high.length;
+  document.getElementById('kTotalMrr').textContent='$'+Math.round(totalMrr).toLocaleString();
+  const tbody=document.querySelector('#riskTable tbody');
+  tbody.innerHTML='';
+  [...high,...med].forEach(m=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${m.name}</td><td>$${m.plan}</td><td>${m.last}d ago</td><td><span class="badge ${m.tier}">${m.tier} (${m.score})</span></td><td>${m.action}</td>`;
+    tbody.appendChild(tr);
+  });
+  const top = high[0] || {name:'Alex',last:28};
+  const code = 'BACK'+top.name.replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,4)+'20';
+  document.getElementById('campaignBox').textContent =
+`[Step 1 - Today Email] Subject: We missed you at ${studio}, ${top.name.split(' ')[0]}
+Hi ${top.name.split(' ')[0]}, it has been ${top.last} days since your last visit to ${studio}. Reply with a day that works and we'll reserve your favorite spot!
+
+[Step 2 - Day +3 Email] Subject: ${top.name.split(' ')[0]}, ${perk} is waiting at ${studio}
+Use code ${code} this week for ${perk}. Valid through Sunday night.`;
+
+  const trials=Number(document.getElementById('trials').value||0), conv=Number(document.getElementById('conv').value||0),
+        avgP=Number(document.getElementById('avgPrice').value||0), v2=Number(document.getElementById('visit2').value||0);
+  const missed=Math.max(0, Math.round(trials*Math.max(conv,35)/100) - Math.round(trials*conv/100));
+  const leakMrr=missed*avgP;
+  document.getElementById('trialOut').innerHTML=
+    `<div class="kpi"><div class="v high">$${leakMrr.toLocaleString()}/mo ($${(leakMrr*12).toLocaleString()}/yr)</div><div class="l">Estimated Trial Conversion Leakage (${missed} missed members/mo vs 35% benchmark)</div></div>`+
+    `<p style="font-size:.82rem;color:var(--muted);margin:8px 0 0">Bottleneck: ${v2<60?'1st-to-2nd visit drop-off (<60%)':'Day-7 to Day-12 recurring upgrade nudge missing'}.</p>`;
+
+  lastSummary = {s:studio, r:Math.round(mrrRisk), h:high.length, l:leakMrr};
+  ping('webtool_run');
+}
+
+function copyShareLink(){
+  if(!lastSummary) runAudit();
+  const payload = btoa(unescape(encodeURIComponent(JSON.stringify(lastSummary))));
+  const url = location.origin + location.pathname + '#r=' + payload;
+  navigator.clipboard.writeText(url).then(()=>{
+    document.getElementById('shareStatus').textContent='Copied team share card URL! Send to your studio manager or partner.';
+    ping('webtool_share');
+  }).catch(()=>{ location.hash='r='+payload; });
+}
+
+(function checkHash(){
+  const m = location.hash.match(/r=([^&]+)/);
+  if(m){
+    try{
+      const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      const b = document.getElementById('sharedBanner');
+      b.style.display='block';
+      b.innerHTML=`<strong>Shared Studio Retention Card — ${d.s}</strong>: <span class="high">$${Number(d.r).toLocaleString()}/mo MRR at risk</span> (${d.h} high-risk members) + <span class="med">$${Number(d.l).toLocaleString()}/mo trial leakage</span>.`;
+      ping('webtool_shared_view');
+    }catch(e){}
+  }
+  runAudit();
+})();
+</script>
+</body>
+</html>

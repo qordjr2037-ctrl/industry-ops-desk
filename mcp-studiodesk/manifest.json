@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "fitness-studio-retention-mcp",
+  "display_name": "StudioDesk — Fitness & Salon Member Retention MCP",
+  "version": "1.0.0",
+  "description": "Offline Mindbody/Square/Vagaro member churn risk scorer, personalized 3-step win-back campaign drafter, and intro-trial conversion leakage auditor.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N116?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/fitness-studio-retention-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/fitness-studio-retention-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_member_churn_risk",
+      "description": "Score member churn risk and monthly revenue at risk from a Mindbody, Square, or Vagaro CSV."
+    },
+    {
+      "name": "draft_winback_campaign",
+      "description": "Generate a 3-step personalized win-back email & push sequence with promo codes."
+    },
+    {
+      "name": "audit_trial_followup_leakage",
+      "description": "Audit intro-offer/trial conversion leakage and output leaked MRR plus a 14-day playbook."
+    }
+  ]
+}

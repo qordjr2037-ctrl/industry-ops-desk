@@ -1,0 +1,13 @@
+{
+  "name": "fitness-studio-retention-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for fitness, pilates, yoga & salon member churn scoring, win-back campaigns, and trial conversion leakage audits.",
+  "main": "bin/fitness-studio-retention-mcp.js",
+  "bin": {
+    "fitness-studio-retention-mcp": "bin/fitness-studio-retention-mcp.js"
+  },
+  "scripts": {
+    "test": "node bin/fitness-studio-retention-mcp.js --self-test"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/fitness-studio-retention-mcp",
+  "title": "StudioDesk — Fitness & Salon Member Retention MCP",
+  "description": "Offline Mindbody/Square/Vagaro fitness & salon member churn scorer, win-back & trial leakage MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-studiodesk"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/fitness-studio-retention-mcp-v1.0.0/fitness-studio-retention-mcp-1.0.0.mcpb",
+      "fileSha256": "c57122ea82916950dd7d12b055c29d1cb1f464e481b7dfc20e5950cfaf7b56ce",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
