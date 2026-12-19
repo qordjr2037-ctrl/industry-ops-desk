@@ -1,0 +1,9 @@
+{
+  "name": "stripe-mrr-cohort-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Stripe MRR waterfall, NRR/GRR, and cohort retention MCP server.",
+  "bin": {
+    "stripe-mrr-cohort-mcp": "bin/stripe-mrr-cohort-mcp.js"
+  },
+  "license": "MIT"
+}

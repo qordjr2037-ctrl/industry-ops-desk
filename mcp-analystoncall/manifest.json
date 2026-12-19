@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "stripe-mrr-cohort-mcp",
+  "display_name": "AnalystOnCall — Stripe MRR Waterfall & Cohort Retention MCP",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for Stripe subscription SaaS: computes monthly MRR bridge (New, Expansion, Contraction, Churn), NRR/GRR, cohort retention matrices & churn action plans.",
+  "author": {
+    "name": "AnalystOnCall",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-analystoncall"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K118?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/stripe-mrr-cohort-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/stripe-mrr-cohort-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "analyze_stripe_mrr_waterfall",
+      "description": "Compute monthly Stripe MRR waterfall (New, Expansion, Contraction, Churn, Net MRR), NRR%, GRR%, and Logo Churn% from a subscriptions CSV export."
+    },
+    {
+      "name": "build_cohort_retention_matrix",
+      "description": "Build a monthly signup cohort retention table (M0..M12 logo & revenue retention %) from Stripe subscription history CSV."
+    },
+    {
+      "name": "diagnose_churn_and_actions",
+      "description": "Identify top churn/contraction drivers by plan and cancel_reason, compare NRR against target, and output 3 prioritized founder actions."
+    }
+  ]
+}

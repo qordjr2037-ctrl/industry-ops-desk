@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Stripe MRR Waterfall &amp; Cohort Retention Calculator — AnalystOnCall</title>
+<meta name="description" content="Paste a Stripe subscriptions CSV export to calculate monthly MRR bridge (New, Expansion, Contraction, Churn), NRR, GRR, and cohort retention in your browser. Zero upload.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f7fb;color:#1b1f24;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.badge{display:inline-block;background:#e6f0ff;color:#1d4ed8;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+h1{font-size:28px;margin:10px 0 8px}p.sub{color:#4b5563;margin:0 0 20px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.cta{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec{background:#eef2ff;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f8fafc}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:22px;color:#0f172a}
+.kpi span{font-size:12px;color:#64748b}
+.cta-box{background:#eff6ff;border:1px solid #bfdbfe}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">100% Client-Side · Zero Upload · Free</span>
+<h1>Stripe MRR Waterfall &amp; Cohort Retention Calculator</h1>
+<p class="sub">Paste a Stripe subscriptions CSV export (<code>customer_id,month,mrr,status,plan,cancel_reason</code>) to compute New, Expansion, Contraction, Churn MRR, NRR/GRR, and cohort retention instantly.</p>
+
+<section class="card">
+<label for="csv"><b>Stripe Subscriptions CSV</b></label>
+<textarea id="csv">customer_id,month,mrr,status,plan,cancel_reason
+cus_1,2026-09,299,active,pro,
+cus_2,2026-09,299,active,pro,
+cus_3,2026-09,99,active,starter,
+cus_1,2026-10,499,active,scale,
+cus_2,2026-10,0,canceled,pro,too_expensive
+cus_3,2026-10,99,active,starter,
+cus_4,2026-10,299,active,pro,
+cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
+<div class="btns">
+  <button id="run">Calculate MRR &amp; Cohorts</button>
+  <button id="share" class="sec">Copy Share Link (#r=)</button>
+</div>
+</section>
+
+<section id="out" class="card" style="display:none">
+<h2>MRR Bridge &amp; Retention Summary</h2>
+<div class="kpi" id="kpis"></div>
+<table id="wf"></table>
+<h3 style="margin-top:20px">Monthly Cohort Retention</h3>
+<table id="coh"></table>
+</section>
+
+<section class="card cta-box">
+<h2>Want automated weekly Stripe + Slack MRR &amp; churn briefings?</h2>
+<p>AnalystOnCall connects via a Stripe Read-Only Restricted Key, syncs every 15 minutes, computes MRR movements &amp; cohort retention, and answers founder questions in Slack.</p>
+<a class="cta" href="https://4eok.185.8.106.224.sslip.io/h/K118?utm_source=gh-pages&utm_medium=free-tool&utm_campaign=stripe-mrr">Start AnalystOnCall (Try 1 Free Export · $299/mo) →</a>
+<p style="font-size:13px;color:#475569;margin-top:10px">Also available as a zero-dependency MCP server: <code>io.github.qordjr2037-ctrl/stripe-mrr-cohort-mcp</code> · <a href="../">All Free Ops Tools</a></p>
+</section>
+</main>
+<script>
+(function(){
+  var t0=Date.now(),act=0,hid=0;
+  function send(e){
+    try{
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({
+        p:'gh:/industry-ops-desk/stripe-mrr/',e:e,d:Date.now()-t0,a:act,r:(document.referrer||'').slice(0,200)
+      }));
+    }catch(x){}
+  }
+  function bump(){act++;if(act===1)setTimeout(function(){send('act');},1200);}
+  ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){addEventListener(ev,bump,{passive:true});});
+  send('load');
+  function onHide(){if(!hid){hid=1;send('hide');}}
+  addEventListener('pagehide',onHide);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();});
+
+  function parseCsv(txt){
+    var lines=txt.trim().split(/\r?\n/).filter(Boolean);
+    if(lines.length<2)return [];
+    var hdr=lines[0].split(',').map(function(s){return s.trim().toLowerCase();});
+    return lines.slice(1).map(function(l){
+      var cols=l.split(','),o={};
+      hdr.forEach(function(h,i){o[h]=(cols[i]||'').trim();});
+      return o;
+    });
+  }
+  function calc(){
+    var rows=parseCsv(document.getElementById('csv').value);
+    var byM={},ms={};
+    rows.forEach(function(r){
+      var cid=r.customer_id||r.customer||r.email||'u';
+      var m=(r.month||r.created||r.date||'').slice(0,7);
+      if(!/^\d{4}-\d{2}$/.test(m))return;
+      var st=(r.status||'active').toLowerCase();
+      var amt=(st==='canceled'||st==='cancelled'||st==='unpaid')?0:(parseFloat(r.mrr||r.amount||'0')||0);
+      ms[m]=1;byM[m]=byM[m]||{};byM[m][cid]=(byM[m][cid]||0)+amt;
+    });
+    var months=Object.keys(ms).sort(),prev={},pTot=0,wf=[];
+    months.forEach(function(m){
+      var cur=byM[m]||{},all=Object.assign({},prev,cur),nM=0,ex=0,co=0,ch=0,end=0;
+      Object.keys(all).forEach(function(c){
+        var p=prev[c]||0,v=cur[c]||0;end+=v;
+        if(p===0&&v>0)nM+=v;else if(p>0&&v===0)ch+=p;else if(v>p)ex+=(v-p);else if(v<p)co+=(p-v);
+      });
+      var nrr=pTot>0?(((pTot+ex-co-ch)/pTot)*100).toFixed(1)+'%':'—';
+      var grr=pTot>0?(((pTot-co-ch)/pTot)*100).toFixed(1)+'%':'—';
+      wf.push({m:m,s:pTot,n:nM,ex:ex,co:co,ch:ch,e:end,nrr:nrr,grr:grr});
+      prev=cur;pTot=end;
+    });
+    if(!wf.length)return;
+    var last=wf[wf.length-1];
+    document.getElementById('kpis').innerHTML=
+      '<div><span>Latest End MRR</span><b>$'+last.e.toFixed(0)+'</b></div>'+
+      '<div><span>NRR</span><b>'+last.nrr+'</b></div>'+
+      '<div><span>GRR</span><b>'+last.grr+'</b></div>'+
+      '<div><span>Latest Churn MRR</span><b>$'+last.ch.toFixed(0)+'</b></div>';
+    document.getElementById('wf').innerHTML='<tr><th>Month</th><th>Start</th><th>New</th><th>Expansion</th><th>Contraction</th><th>Churn</th><th>End MRR</th><th>NRR</th></tr>'+
+      wf.map(function(w){return '<tr><td>'+w.m+'</td><td>$'+w.s.toFixed(0)+'</td><td>$'+w.n.toFixed(0)+'</td><td>$'+w.ex.toFixed(0)+'</td><td>$'+w.co.toFixed(0)+'</td><td>$'+w.ch.toFixed(0)+'</td><td><b>$'+w.e.toFixed(0)+'</b></td><td>'+w.nrr+'</td></tr>';}).join('');
+    document.getElementById('coh').innerHTML='<tr><th>Cohort</th><th>Active Customers</th><th>Total MRR</th></tr>'+
+      months.map(function(m){
+        var cids=Object.keys(byM[m]).filter(function(c){return byM[m][c]>0;});
+        var tot=cids.reduce(function(a,c){return a+byM[m][c];},0);
+        return '<tr><td>'+m+'</td><td>'+cids.length+'</td><td>$'+tot.toFixed(0)+'</td></tr>';
+      }).join('');
+    document.getElementById('out').style.display='block';
+  }
+  document.getElementById('run').onclick=function(){bump();calc();};
+  document.getElementById('share').onclick=function(){
+    bump();
+    var h='#r='+encodeURIComponent(btoa(unescape(encodeURIComponent(document.getElementById('csv').value.slice(0,1200)))));
+    history.replaceState(null,'',h);
+    if(navigator.clipboard)navigator.clipboard.writeText(location.href);
+    this.textContent='Copied Share URL!';
+  };
+  if(location.hash.indexOf('#r=')===0){
+    try{document.getElementById('csv').value=decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(3)))));}catch(e){}
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/stripe-mrr-cohort-mcp",
+  "title": "AnalystOnCall \u2014 Stripe MRR Waterfall & Cohort Retention MCP",
+  "description": "Offline Stripe MRR waterfall, NRR/GRR, cohort retention & churn action plan MCP server.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-analystoncall"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/stripe-mrr-cohort-mcp-v1.0.0/stripe-mrr-cohort-mcp-1.0.0.mcpb",
+      "fileSha256": "4504a28cfd2261dd800b3c98e563e4d98d41f03122c7e05a100dfdb66f469372",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
