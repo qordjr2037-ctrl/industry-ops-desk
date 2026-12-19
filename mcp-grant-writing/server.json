@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/grant-writing-checklist-mcp",
+  "title": "GrantWrite — Nonprofit Grant Writing & RFP Checklist MCP",
+  "description": "Offline nonprofit grant writing MCP: RFP compliance checklist, LOI scaffold & budget cap check.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-grant-writing"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/grant-writing-checklist-mcp-v1.0.0/grant-writing-checklist-mcp-1.0.0.mcpb",
+      "fileSha256": "6084ad94549e59e60db2d8d41a89d02ee70a3ac6b92e9d46a0c5a5a4b16c5d83",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

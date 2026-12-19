@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "grant-writing-checklist-mcp",
+  "display_name": "GrantWrite — Nonprofit Grant Writing & RFP Checklist MCP",
+  "version": "1.0.0",
+  "description": "Offline nonprofit grant writing MCP server: parses foundation RFPs into compliance checklists, drafts 1-page Letters of Inquiry (LOI), and validates indirect-cost caps & budget narratives.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N109?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/grant-writing-checklist-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/grant-writing-checklist-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "extract_rfp_checklist",
+      "description": "Parse a foundation RFP/NOFO notice into a compliance checklist of dates, award caps, word limits, and required attachments."
+    },
+    {
+      "name": "draft_letter_of_inquiry",
+      "description": "Generate a 1-page nonprofit Letter of Inquiry (LOI) scaffold from verified user-supplied facts and outcomes."
+    },
+    {
+      "name": "check_grant_budget_narrative",
+      "description": "Validate grant budget line items against an indirect/overhead cap (default 10%) and draft a budget narrative."
+    }
+  ]
+}

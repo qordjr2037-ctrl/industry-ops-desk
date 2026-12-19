@@ -1,6 +1,11 @@
 name: publish-mcp-registry
 on:
   workflow_dispatch:
+    inputs:
+      server_json:
+        description: Path to server.json
+        required: false
+        default: server.json
 permissions:
   id-token: write
   contents: read
@@ -14,4 +19,9 @@ jobs:
       - name: login
         run: ./mcp-publisher login github-oidc
       - name: publish
-        run: ./mcp-publisher publish
+        run: |
+          SRC="${{ inputs.server_json || 'server.json' }}"
+          if [ "$SRC" != "server.json" ]; then
+            cp "$SRC" server.json
+          fi
+          ./mcp-publisher publish

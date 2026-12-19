@@ -1,0 +1,25 @@
+{
+  "name": "grant-writing-checklist-mcp",
+  "version": "1.0.0",
+  "description": "Offline nonprofit grant writing MCP server: RFP compliance checklist, 1-page LOI scaffold, and indirect-cap budget narrative validator.",
+  "main": "bin/grant-writing-checklist-mcp.js",
+  "bin": {
+    "grant-writing-checklist-mcp": "bin/grant-writing-checklist-mcp.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "grant-writing",
+    "nonprofit",
+    "rfp",
+    "letter-of-inquiry",
+    "grant-budget"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "directory": "mcp-grant-writing"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/N109?utm_source=mcp-registry&utm_medium=mcpb"
+}
