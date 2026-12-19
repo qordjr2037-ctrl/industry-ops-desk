@@ -39,6 +39,21 @@ th{color:#94a3b8;font-weight:600}
 pre{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px;white-space:pre-wrap;font-size:13px;color:#cbd5e1;margin:0}
 .foot{margin-top:24px;padding:18px;background:linear-gradient(135deg,#1e3a8a,#1e293b);border:1px solid #3b82f6;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ATS Candidate Screening Rubric & Bias Checker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/ats-screening/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -202,5 +217,6 @@ if(location.hash.startsWith('#r=')){
 runScreen();
 </script>
 <script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"/h/K110?src=gh-ats-screening&t="+encodeURIComponent(location.pathname),e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/ats-screening/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
 </body>
 </html>

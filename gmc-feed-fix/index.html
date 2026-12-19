@@ -27,6 +27,21 @@
     .cta { background:linear-gradient(135deg,#0f2942,#163859); border:1px solid #2e6ca4; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
     .muted { color:var(--muted); font-size:13px; }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shopify Google Merchant Center Feed Fixer",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/gmc-feed-fix/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -171,5 +186,6 @@ document.getElementById("shareBtn").addEventListener("click", ()=>{
 navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"load",d:0,a:0,r:document.referrer.slice(0,200)}));var _t=Date.now(),_a=0,_n=0;["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){addEventListener(ev,function(){_a++;if(_a===1)setTimeout(function(){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"act",d:Date.now()-_t,a:_a,r:document.referrer.slice(0,200)}))}catch(x){}},1500)},{passive:true})});addEventListener("pagehide",function(){if(!_n){_n=1;try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:"hide",d:Date.now()-_t,a:_a,r:document.referrer.slice(0,200)}))}catch(x){}}});
 })();
 </script>
+<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/gmc-feed-fix/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
 </body>
 </html>
