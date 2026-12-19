@@ -126,4 +126,43 @@
 <script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
 <div style="margin:16px auto;max-width:960px;padding:12px 16px"><a href="./odoo-preventive-maintenance-checklist-template/" style="display:inline-block;margin:6px 8px 6px 0;padding:8px 12px;border-radius:8px;background:#0c2340;border:1px solid #1e3a5f;color:#38bdf8;text-decoration:none;font-weight:600">Odoo Preventive Maintenance Checklist Template (Free CSV & SOP) &rarr;</a><a href="./msp-ssl-certificate-expiry-tracker-template/" style="display:inline-block;margin:6px 8px 6px 0;padding:8px 12px;border-radius:8px;background:#0c2340;border:1px solid #1e3a5f;color:#38bdf8;text-decoration:none;font-weight:600">MSP SSL Certificate & Domain Expiry Tracker Template (Free CSV) &rarr;</a></div>
 <p style="margin:12px 0;font-size:.9rem"><a href="./airbnb-vrbo-guest-messaging-templates/" style="color:#38bdf8">Airbnb &amp; Vrbo Guest Messaging Templates (N106 StayOps) &rarr;</a></p>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+})();
+</script>
+
+  <p style="font-size:.88rem;margin:12px 0">Comparisons: <a href="./msp-documentation-vs-it-glue-hudu/" style="color:#38bdf8">MSPDocs vs IT Glue &amp; Hudu</a> &middot; <a href="./odoo-maintenance-cmms-vs-fiix-upkeep/" style="color:#38bdf8">Odoo Maintenance CMMS vs Fiix &amp; UpKeep</a></p>
 </body></html>
