@@ -89,7 +89,12 @@ SKU-102,Trail Running Shoes Waterproof Men Size 10,Durable waterproof trail runn
       <div class="kpi"><span class="muted">Meta Required Missing</span><b id="kMeta" style="color:var(--warn)">0</b></div>
     </div>
     <h3 style="margin:12px 0 6px">SKU Findings & Auto-Fixes</h3>
-    <table>
+    <!-- VA-RES-TOP-CTA -->
+<div class="va-res-top-cta" id="res-top-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;border-radius:10px;padding:12px 14px;margin:12px 0">
+  <div style="font-size:.9rem;color:#ecfdf5"><strong>&#9889; Instant 5s GMC Feed Audit & Fix Report</strong> <span style="color:#a7f3d0;font-size:.82rem">· No Email · No Login · 1 Free</span></div>
+  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:.88rem;cursor:pointer">&#9889; Get Free 5s Report (No Email) &rarr;</button>
+</div>
+<table>
       <thead><tr><th>SKU</th><th>Disapproval Risks</th><th>Suggested Fixes</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -216,9 +221,11 @@ navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify(
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N101/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Product Feed CSV / XML Snippet *</label><textarea name="feed" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">id,title,gtin,price,availability
+    <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: edit payload or add email (not required — 1-tap opens instantly in browser) &#9662;</summary>
+<div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Product Feed CSV / XML Snippet *</label><textarea name="feed" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">id,title,gtin,price,availability
 SKU-101,Leather Wallet,,49.00 USD,in_stock</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">GMC Disapproval / Warning Notes (optional)</label><textarea name="issues" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Missing GTIN, promotional text in title, price mismatch</textarea></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+</details>
     <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 490 / month</button>
@@ -431,7 +438,7 @@ window.vaCopyMdBadge = function(btn) {
 </style>
 <div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
   <button type="button" class="va-m-run" onclick="try{if(typeof runAudit==='function')runAudit(true);else if(typeof audit==='function')audit(true);else if(typeof run==='function')run(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
-  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{if(typeof shareLink==='function')shareLink();else if(typeof vaCopyMdBadge==='function')vaCopyMdBadge(this);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
 </body>
