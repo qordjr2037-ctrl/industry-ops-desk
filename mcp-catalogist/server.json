@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/ecommerce-sku-audit-mcp",
+  "title": "Catalogist \u2014 E-commerce SKU Audit & Channel Readiness MCP",
+  "description": "Offline Shopify/WooCommerce SKU catalog audit, channel readiness & SEO product copy MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk",
+    "source": "github",
+    "subfolder": "mcp-catalogist"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/industry-ops-desk/releases/download/ecommerce-sku-audit-mcp-v1.0.0/ecommerce-sku-audit-mcp-1.0.0.mcpb",
+      "fileSha256": "ed5427d44a90c9e09f80d2ac55479c9e76ccb5e888ffe0fedad5b622b8566d32",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

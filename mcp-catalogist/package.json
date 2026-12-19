@@ -1,0 +1,10 @@
+{
+  "name": "ecommerce-sku-audit-mcp",
+  "version": "1.0.0",
+  "description": "Offline Shopify/WooCommerce SKU catalog audit, channel readiness & SEO product copy MCP server.",
+  "main": "bin/ecommerce-sku-audit-mcp.js",
+  "bin": {
+    "ecommerce-sku-audit-mcp": "bin/ecommerce-sku-audit-mcp.js"
+  },
+  "license": "MIT"
+}

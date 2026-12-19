@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "ecommerce-sku-audit-mcp",
+  "display_name": "Catalogist — E-commerce SKU Audit & Channel Readiness MCP",
+  "version": "1.0.0",
+  "description": "Offline Shopify/WooCommerce SKU catalog audit MCP server: flags missing GTIN/brand/description attributes, checks Shopify/Amazon/Google Shopping readiness, and drafts SEO product copy.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/industry-ops-desk"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K114?utm_source=mcp-registry&utm_medium=mcpb",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/ecommerce-sku-audit-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/ecommerce-sku-audit-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_sku_catalog",
+      "description": "Audit CSV/TSV SKU rows for missing attributes and calculate channel readiness score."
+    },
+    {
+      "name": "check_channel_readiness",
+      "description": "Validate a single product listing against Shopify, Amazon, and Google Shopping gates."
+    },
+    {
+      "name": "generate_seo_product_copy",
+      "description": "Convert raw supplier specs into an SEO title, 5 bullets, and meta description."
+    }
+  ]
+}
