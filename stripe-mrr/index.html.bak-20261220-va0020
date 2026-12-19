@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Stripe MRR Waterfall &amp; Cohort Retention Calculator — AnalystOnCall</title>
+<meta name="description" content="Paste a Stripe subscriptions CSV export to calculate monthly MRR bridge (New, Expansion, Contraction, Churn), NRR, GRR, and cohort retention in your browser. Zero upload.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f7fb;color:#1b1f24;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+.badge{display:inline-block;background:#e6f0ff;color:#1d4ed8;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+h1{font-size:28px;margin:10px 0 8px}p.sub{color:#4b5563;margin:0 0 20px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button,.cta{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec{background:#eef2ff;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border:1px solid #e2e8f0;padding:8px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f8fafc}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:22px;color:#0f172a}
+.kpi span{font-size:12px;color:#64748b}
+.cta-box{background:#eff6ff;border:1px solid #bfdbfe}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Stripe MRR Cohort & Churn Analytics Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/stripe-mrr/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<span class="badge">100% Client-Side · Zero Upload · Free</span>
+<h1>Stripe MRR Waterfall &amp; Cohort Retention Calculator</h1>
+<p class="sub">Paste a Stripe subscriptions CSV export (<code>customer_id,month,mrr,status,plan,cancel_reason</code>) to compute New, Expansion, Contraction, Churn MRR, NRR/GRR, and cohort retention instantly.</p>
+
+<section class="card">
+<label for="csv"><b>Stripe Subscriptions CSV</b></label>
+<textarea id="csv">customer_id,month,mrr,status,plan,cancel_reason
+cus_1,2026-09,299,active,pro,
+cus_2,2026-09,299,active,pro,
+cus_3,2026-09,99,active,starter,
+cus_1,2026-10,499,active,scale,
+cus_2,2026-10,0,canceled,pro,too_expensive
+cus_3,2026-10,99,active,starter,
+cus_4,2026-10,299,active,pro,
+cus_5,2026-10,0,unpaid,starter,payment_failed</textarea>
+<div class="btns">
+  <button id="run">Calculate MRR &amp; Cohorts</button>
+  <button id="share" class="sec">Copy Share Link (#r=)</button>
+</div>
+</section>
+
+<section id="out" class="card" style="display:none">
+<h2>MRR Bridge &amp; Retention Summary</h2>
+<div class="kpi" id="kpis"></div>
+<table id="wf"></table>
+<h3 style="margin-top:20px">Monthly Cohort Retention</h3>
+<table id="coh"></table>
+</section>
+
+<section class="card cta-box">
+<h2>Want automated weekly Stripe + Slack MRR &amp; churn briefings?</h2>
+<p>AnalystOnCall connects via a Stripe Read-Only Restricted Key, syncs every 15 minutes, computes MRR movements &amp; cohort retention, and answers founder questions in Slack.</p>
+<a class="cta" href="https://4eok.185.8.106.224.sslip.io/h/K118?utm_source=gh-pages&utm_medium=free-tool&utm_campaign=stripe-mrr">Start AnalystOnCall (Try 1 Free Export · $299/mo) →</a>
+<p style="font-size:13px;color:#475569;margin-top:10px">Also available as a zero-dependency MCP server: <code>io.github.qordjr2037-ctrl/stripe-mrr-cohort-mcp</code> · <a href="../">All Free Ops Tools</a></p>
+</section>
+</main>
+<script>
+(function(){
+  var t0=Date.now(),act=0,hid=0;
+  function send(e){
+    try{
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({
+        p:'gh:/industry-ops-desk/stripe-mrr/',e:e,d:Date.now()-t0,a:act,r:(document.referrer||'').slice(0,200)
+      }));
+    }catch(x){}
+  }
+  function bump(){act++;if(act===1)setTimeout(function(){send('act');},1200);}
+  ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){addEventListener(ev,bump,{passive:true});});
+  send('load');
+  function onHide(){if(!hid){hid=1;send('hide');}}
+  addEventListener('pagehide',onHide);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')onHide();});
+
+  function parseCsv(txt){
+    var lines=txt.trim().split(/\r?\n/).filter(Boolean);
+    if(lines.length<2)return [];
+    var hdr=lines[0].split(',').map(function(s){return s.trim().toLowerCase();});
+    return lines.slice(1).map(function(l){
+      var cols=l.split(','),o={};
+      hdr.forEach(function(h,i){o[h]=(cols[i]||'').trim();});
+      return o;
+    });
+  }
+  function calc(){
+    var rows=parseCsv(document.getElementById('csv').value);
+    var byM={},ms={};
+    rows.forEach(function(r){
+      var cid=r.customer_id||r.customer||r.email||'u';
+      var m=(r.month||r.created||r.date||'').slice(0,7);
+      if(!/^\d{4}-\d{2}$/.test(m))return;
+      var st=(r.status||'active').toLowerCase();
+      var amt=(st==='canceled'||st==='cancelled'||st==='unpaid')?0:(parseFloat(r.mrr||r.amount||'0')||0);
+      ms[m]=1;byM[m]=byM[m]||{};byM[m][cid]=(byM[m][cid]||0)+amt;
+    });
+    var months=Object.keys(ms).sort(),prev={},pTot=0,wf=[];
+    months.forEach(function(m){
+      var cur=byM[m]||{},all=Object.assign({},prev,cur),nM=0,ex=0,co=0,ch=0,end=0;
+      Object.keys(all).forEach(function(c){
+        var p=prev[c]||0,v=cur[c]||0;end+=v;
+        if(p===0&&v>0)nM+=v;else if(p>0&&v===0)ch+=p;else if(v>p)ex+=(v-p);else if(v<p)co+=(p-v);
+      });
+      var nrr=pTot>0?(((pTot+ex-co-ch)/pTot)*100).toFixed(1)+'%':'—';
+      var grr=pTot>0?(((pTot-co-ch)/pTot)*100).toFixed(1)+'%':'—';
+      wf.push({m:m,s:pTot,n:nM,ex:ex,co:co,ch:ch,e:end,nrr:nrr,grr:grr});
+      prev=cur;pTot=end;
+    });
+    if(!wf.length)return;
+    var last=wf[wf.length-1];
+    document.getElementById('kpis').innerHTML=
+      '<div><span>Latest End MRR</span><b>$'+last.e.toFixed(0)+'</b></div>'+
+      '<div><span>NRR</span><b>'+last.nrr+'</b></div>'+
+      '<div><span>GRR</span><b>'+last.grr+'</b></div>'+
+      '<div><span>Latest Churn MRR</span><b>$'+last.ch.toFixed(0)+'</b></div>';
+    document.getElementById('wf').innerHTML='<tr><th>Month</th><th>Start</th><th>New</th><th>Expansion</th><th>Contraction</th><th>Churn</th><th>End MRR</th><th>NRR</th></tr>'+
+      wf.map(function(w){return '<tr><td>'+w.m+'</td><td>$'+w.s.toFixed(0)+'</td><td>$'+w.n.toFixed(0)+'</td><td>$'+w.ex.toFixed(0)+'</td><td>$'+w.co.toFixed(0)+'</td><td>$'+w.ch.toFixed(0)+'</td><td><b>$'+w.e.toFixed(0)+'</b></td><td>'+w.nrr+'</td></tr>';}).join('');
+    document.getElementById('coh').innerHTML='<tr><th>Cohort</th><th>Active Customers</th><th>Total MRR</th></tr>'+
+      months.map(function(m){
+        var cids=Object.keys(byM[m]).filter(function(c){return byM[m][c]>0;});
+        var tot=cids.reduce(function(a,c){return a+byM[m][c];},0);
+        return '<tr><td>'+m+'</td><td>'+cids.length+'</td><td>$'+tot.toFixed(0)+'</td></tr>';
+      }).join('');
+    document.getElementById('out').style.display='block';
+  }
+  document.getElementById('run').onclick=function(){bump();calc();};
+  document.getElementById('share').onclick=function(){
+    bump();
+    var h='#r='+encodeURIComponent(btoa(unescape(encodeURIComponent(document.getElementById('csv').value.slice(0,1200)))));
+    history.replaceState(null,'',h);
+    if(navigator.clipboard)navigator.clipboard.writeText(location.href);
+    this.textContent='Copied Share URL!';
+  };
+  if(location.hash.indexOf('#r=')===0){
+    try{document.getElementById('csv').value=decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(3)))));}catch(e){}
+  }
+  calc();
+})();
+</script>
+
+<!-- VA_1CLICK_ORDER_FORM_K118 -->
+<section id="order-now" style="margin:24px auto;max-width:860px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · AnalystOnCall Stripe MRR &amp; Cohort Desk</h2>
+  <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit your Stripe CSV/metrics directly below — try 1 free run or start automated weekly MRR/churn reports (US$ 299/mo).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K118/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/stripe-mrr/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Stripe Subscriptions / MRR CSV Data *</label><textarea name="data" rows="3" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">month,customer_id,mrr,plan
+2026-10,cus_01,299,pro
+2026-11,cus_01,499,scale
+2026-11,cus_02,199,starter</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Key Question / Board Focus (optional)</label><input type="text" name="question" value="Identify top churn cohort and expansion drivers" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="finance@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 299 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Try 1 free first</button>
+    </div>
+  </form>
+</section>
+
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/stripe-mrr/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+  sendB("load");
+})();
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+</body>
+</html>

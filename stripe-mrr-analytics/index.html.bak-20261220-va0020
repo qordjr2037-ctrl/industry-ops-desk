@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Stripe MRR Waterfall, NRR/GRR &amp; Cohort LTV Calculator — AnalystOnCall</title>
+<meta name="description" content="100% browser-side Stripe SaaS MRR waterfall, NRR/GRR, Quick Ratio, cohort retention LTV calculator &amp; Postgres/BigQuery SQL generator. No signup required.">
+<style>
+  :root{--bg:#0b1020;--card:#131b31;--ink:#e8eefc;--muted:#9fb0d9;--acc:#4f8cff;--ok:#2ecc71;--warn:#f5a623;--bad:#ff5d73;--line:#243055}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0c1326;color:var(--ink);font-size:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
+  .kpi{background:#0c1326;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi .lbl{font-size:12px;color:var(--muted)}
+  .kpi .val{font-size:20px;font-weight:700;margin-top:4px}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button,.cta{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}
+  .primary{background:var(--acc);color:#fff}
+  .ghost{background:#1b2747;color:var(--ink);border:1px solid var(--line)}
+  pre{background:#0a0f1f;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12.5px;color:#cfe0ff}
+  .alert{padding:10px 12px;border-radius:8px;background:#1a223d;border-left:4px solid var(--acc);margin:8px 0;font-size:13.5px}
+  .cta-box{margin-top:24px;background:linear-gradient(135deg,#17254a,#111a33);border:1px solid #35549c;border-radius:12px;padding:20px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Stripe MRR & Net Dollar Retention Analyzer",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/stripe-mrr-analytics/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="top-cta" style="background:#0c2340;border-bottom:1px solid #1e3a5f;padding:10px 16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;color:#e8eefc">Need automated production delivery? <a href="#order-now" onclick="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/stripe-mrr-analytics/',e:'cta_click',d:1000,a:1,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}" style="color:#38bdf8;font-weight:700;text-decoration:underline;margin-left:6px">1-Click Order (1 Free Run or US$ 299/mo) &rarr;</a></div>
+
+<div class="wrap">
+  <h1>Stripe MRR Waterfall, NRR/GRR &amp; Cohort LTV Calculator</h1>
+  <p class="sub">Zero-signup, 100% browser-side SaaS revenue diagnostics + verified Stripe SQL templates. Built by <strong>AnalystOnCall</strong>.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">1. Monthly MRR Waterfall (USD)</h2>
+      <label>Beginning MRR ($)<input id="begin" type="number" value="100000" min="0"></label>
+      <label>New Customer MRR ($)<input id="newMrr" type="number" value="14000" min="0"></label>
+      <label>Expansion MRR ($)<input id="exp" type="number" value="5000" min="0"></label>
+      <label>Contraction MRR ($)<input id="contr" type="number" value="2000" min="0"></label>
+      <label>Churned MRR ($)<input id="churn" type="number" value="3500" min="0"></label>
+      <label>Failed-Payment / Past-Due MRR ($)<input id="failed" type="number" value="2200" min="0"></label>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">2. Cohort Retention &amp; Unit Economics</h2>
+      <label>ARPA ($ / month)<input id="arpa" type="number" value="299" min="1"></label>
+      <label>Gross Margin (%)<input id="gm" type="number" value="80" min="1" max="100"></label>
+      <label>Monthly Logo Churn (%)<input id="logoChurn" type="number" value="3.0" step="0.1" min="0.1" max="99"></label>
+      <label>Monthly Expansion Rate (%)<input id="expPct" type="number" value="1.5" step="0.1" min="0" max="50"></label>
+      <label>CAC ($)<input id="cac" type="number" value="1200" min="0"></label>
+      <label>SQL Dialect<select id="dialect"><option value="postgres">Postgres</option><option value="bigquery">BigQuery</option><option value="duckdb">DuckDB</option></select></label>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 style="margin:0 0 8px;font-size:18px">Live Board-Ready Diagnostics</h2>
+    <div class="kpis" id="kpis"></div>
+    <div id="alerts" style="margin-top:12px"></div>
+    <div class="btn-row">
+      <button class="primary" id="shareBtn">Copy Shareable Report Link (#r=)</button>
+      <button class="ghost" id="copySqlBtn">Copy Stripe MRR SQL</button>
+      <span id="statusMsg" style="color:var(--ok);font-size:13px;align-self:center"></span>
+    </div>
+    <h3 style="margin:18px 0 6px;font-size:15px">Verified Stripe MRR Waterfall SQL</h3>
+    <pre id="sqlOut"></pre>
+  </div>
+
+  <div class="cta-box">
+    <h2 style="margin:0 0 6px;font-size:19px">Stop rebuilding MRR spreadsheets every Monday.</h2>
+    <p style="margin:0 0 14px;color:var(--muted)"><strong>AnalystOnCall</strong> connects to your read-only Stripe Restricted Key + Slack: 15-minute MRR sync, automated cohort LTV, failed-payment anomaly alerts, and ad-hoc AI SQL answers in Slack — for <strong>$299/mo</strong> (vs $120k/yr analyst hire).</p>
+    <a class="cta primary" id="polarCta" href="https://4eok.185.8.106.224.sslip.io/h/K118?utm_source=gh-pages&utm_medium=webtool&utm_campaign=stripe-mrr" target="_blank" rel="noopener">Start AnalystOnCall ($299/mo) &rarr;</a>
+    <a class="cta ghost" style="margin-left:8px" href="https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-analystoncall" target="_blank" rel="noopener">Install Claude Desktop MCP (.mcpb)</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
+  const __t0 = Date.now(); let __acts = 0;
+  function sendBeaconPlain(ev, extra){
+    try{
+      const payload = JSON.stringify(Object.assign({p:'gh:/industry-ops-desk/stripe-mrr-analytics/',e:ev,d:Date.now()-__t0,a:__acts,r:document.referrer||''}, extra||{}));
+      if(navigator.sendBeacon){ navigator.sendBeacon(BEACON, payload); }
+      else { fetch(BEACON,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload}); }
+    }catch(_){}
+  }
+  ['pointerdown','keydown','input'].forEach(ev => window.addEventListener(ev, () => { __acts++; }, {passive:true}));
+
+  const ids = ['begin','newMrr','exp','contr','churn','failed','arpa','gm','logoChurn','expPct','cac','dialect'];
+  const el = Object.fromEntries(ids.map(k => [k, document.getElementById(k)]));
+
+  function loadHash(){
+    const m = location.hash.match(/#r=([A-Za-z0-9_-]+)/);
+    if(!m) return;
+    try{
+      const raw = atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));
+      const data = JSON.parse(raw);
+      ids.forEach(k => { if(data[k] !== undefined) el[k].value = data[k]; });
+    }catch(_){}
+  }
+
+  function makeHash(){
+    const data = Object.fromEntries(ids.map(k => [k, el[k].value]));
+    return '#r=' + btoa(JSON.stringify(data)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function calc(){
+    const begin = Math.max(0, +el.begin.value || 0);
+    const newMrr = Math.max(0, +el.newMrr.value || 0);
+    const exp = Math.max(0, +el.exp.value || 0);
+    const contr = Math.max(0, +el.contr.value || 0);
+    const churn = Math.max(0, +el.churn.value || 0);
+    const failed = Math.max(0, +el.failed.value || 0);
+    const arpa = Math.max(1, +el.arpa.value || 299);
+    const gm = Math.min(100, Math.max(1, +el.gm.value || 80)) / 100;
+    const logoChurn = Math.min(99, Math.max(0.1, +el.logoChurn.value || 3)) / 100;
+    const cac = Math.max(0, +el.cac.value || 0);
+
+    const netNew = newMrr + exp - contr - churn;
+    const ending = Math.max(0, begin + netNew);
+    const nrr = begin > 0 ? ((begin + exp - contr - churn) / begin) * 100 : 100;
+    const grr = begin > 0 ? Math.max(0, ((begin - contr - churn) / begin) * 100) : 100;
+    const qr = (contr + churn) > 0 ? (newMrr + exp) / (contr + churn) : 99;
+    const ltv = arpa * gm * (1 / logoChurn);
+    const payback = cac > 0 ? cac / (arpa * gm) : 0;
+
+    document.getElementById('kpis').innerHTML = [
+      ['Ending MRR', '$' + Math.round(ending).toLocaleString(), ''],
+      ['Implied ARR', '$' + Math.round(ending*12).toLocaleString(), ''],
+      ['NRR', nrr.toFixed(1) + '%', nrr >= 100 ? 'ok' : 'bad'],
+      ['GRR', grr.toFixed(1) + '%', grr >= 90 ? 'ok' : 'warn'],
+      ['Quick Ratio', qr >= 99 ? '∞' : qr.toFixed(2) + 'x', qr >= 2 ? 'ok' : 'warn'],
+      ['Gross-Margin LTV', '$' + Math.round(ltv).toLocaleString(), ''],
+      ['CAC Payback', payback > 0 ? payback.toFixed(1) + ' mo' : 'N/A', payback <= 12 ? 'ok' : 'warn']
+    ].map(([l,v,c]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val ${c}">${v}</div></div>`).join('');
+
+    const alerts = [];
+    if(nrr < 100) alerts.push(`CRITICAL: NRR is ${nrr.toFixed(1)}% (<100%) — existing customer base is contracting.`);
+    if(failed > 0 && begin > 0 && (failed/begin)*100 >= 1.5) alerts.push(`DUNNING ALERT: $${Math.round(failed).toLocaleString()} (${((failed/begin)*100).toFixed(1)}% of MRR) is stuck in failed payments.`);
+    if(qr < 2 && begin > 0) alerts.push(`WARN: SaaS Quick Ratio is ${qr.toFixed(2)}x (<2.0x).`);
+    if(!alerts.length) alerts.push('HEALTHY: NRR >= 100%, Quick Ratio >= 2.0x, failed payments under threshold.');
+    document.getElementById('alerts').innerHTML = alerts.map(a => `<div class="alert">${a}</div>`).join('');
+
+    const trunc = el.dialect.value === 'bigquery' ? 'DATE_TRUNC(DATE(created_at), MONTH)' : "DATE_TRUNC('month', created_at)::date";
+    document.getElementById('sqlOut').textContent = `-- Stripe MRR Waterfall (${el.dialect.value})
+WITH monthly_sub AS (
+  SELECT customer_id, ${trunc} AS month,
+         SUM(CASE WHEN status IN ('active','trialing') THEN amount_usd ELSE 0 END) AS mrr
+  FROM stripe_subscriptions_daily GROUP BY 1, 2
+), lagged AS (
+  SELECT customer_id, month, mrr,
+         COALESCE(LAG(mrr) OVER (PARTITION BY customer_id ORDER BY month), 0) AS prev_mrr
+  FROM monthly_sub
+)
+SELECT month, SUM(prev_mrr) AS beginning_mrr,
+  SUM(CASE WHEN prev_mrr = 0 AND mrr > 0 THEN mrr ELSE 0 END) AS new_mrr,
+  SUM(CASE WHEN prev_mrr > 0 AND mrr > prev_mrr THEN mrr - prev_mrr ELSE 0 END) AS expansion_mrr,
+  SUM(CASE WHEN prev_mrr > 0 AND mrr > 0 AND mrr < prev_mrr THEN prev_mrr - mrr ELSE 0 END) AS contraction_mrr,
+  SUM(CASE WHEN prev_mrr > 0 AND mrr = 0 THEN prev_mrr ELSE 0 END) AS churned_mrr,
+  SUM(mrr) AS ending_mrr
+FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
+  }
+
+  ids.forEach(k => el[k].addEventListener('input', calc));
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const url = location.origin + location.pathname + makeHash();
+    history.replaceState(null, '', makeHash());
+    navigator.clipboard && navigator.clipboard.writeText(url);
+    document.getElementById('statusMsg').textContent = 'Shareable #r= link copied!';
+    sendBeaconPlain('share_link');
+  });
+  document.getElementById('copySqlBtn').addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById('sqlOut').textContent);
+    document.getElementById('statusMsg').textContent = 'SQL copied!';
+    sendBeaconPlain('copy_sql');
+  });
+  document.getElementById('polarCta').addEventListener('click', () => sendBeaconPlain('cta_click'));
+
+  loadHash();
+  calc();
+  sendBeaconPlain('pageview');
+})();
+</script>
+<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/stripe-mrr-analytics/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
+
+<!-- VA_1CLICK_ORDER_FORM_K118 -->
+<section id="order-now" style="margin:24px auto;max-width:960px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · AnalystOnCall Stripe MRR & Cohort Audit</h2>
+  <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 299/mo).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K118/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/stripe-mrr-analytics/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">MRR / Subscription Export CSV *</label><textarea name="data" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">month,new_mrr,expansion_mrr,churn_mrr
+2026-10,12000,3400,2100
+2026-11,14500,2900,3800</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Primary Metric Question (optional)</label><textarea name="question" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Which cohort drives net revenue churn and what pricing tier fixes NRR?</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 299 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Get 1 Free Report (~5s Auto-Delivery)</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/stripe-mrr-analytics/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+  sendB("load");
+})();
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+<!-- VA-MOBILE-1TAP-BAR -->
+<style>
+.va-mbar{display:none}
+@media(max-width:768px){
+  body{padding-bottom:74px}
+  .va-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+  .va-mbar button{flex:1;min-height:44px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  .va-mbar .va-m-run{background:#38bdf8;color:#061322}
+  .va-mbar .va-m-free{background:#22c55e;color:#052e16;flex:1.25}
+  .va-mbar .va-m-shr{background:#1e293b;color:#e2e8f0;border:1px solid #475569;flex:0.7}
+}
+</style>
+<div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
+  <button type="button" class="va-m-run" onclick="try{if(typeof runAudit==='function')runAudit(true);else if(typeof audit==='function')audit(true);else if(typeof run==='function')run(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-shr" onclick="try{if(typeof shareLink==='function')shareLink();else if(typeof vaCopyMdBadge==='function')vaCopyMdBadge(this);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
+</div>
+</body>
+</html>

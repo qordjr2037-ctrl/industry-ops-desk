@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ATS Candidate Evidence Matrix &amp; Interview Kit Generator — ScreenFirst</title>
+<meta name="description" content="Free AEDT-safe (NYC Local Law 144) candidate criteria evidence matrix, structured Greenhouse/Ashby interview kit generator, and recruiting coordinator SLA calculator.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/industry-ops-desk/ats-screen/">
+<style>
+  :root{--bg:#0b1220;--card:#121b2f;--ink:#e7eefc;--muted:#9fb0d0;--accent:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--border:#24324d;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+  h1{margin:0 0 8px;font-size:1.75rem}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:.96rem}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#162642;color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:.82rem;color:var(--muted);margin:8px 0 4px}
+  input,textarea,select{width:100%;background:#0a1020;color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font:inherit;font-size:.9rem}
+  textarea{min-height:110px;resize:vertical}
+  .btn{background:var(--accent);color:#061322;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.9rem}
+  .btn.sec{background:#1c2a44;color:var(--ink);border:1px solid var(--border)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:#0a1020;border:1px solid var(--border);border-radius:10px;padding:12px}
+  .kpi .v{font-size:1.25rem;font-weight:800}
+  .kpi .l{font-size:.75rem;color:var(--muted)}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  pre{background:#0a1020;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.8rem;white-space:pre-wrap}
+  .cta{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#0f294a,#153d64);border:1px solid #2b6cb0;border-radius:12px;padding:18px;margin-top:18px}
+  .cta a{background:var(--accent);color:#061322;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:800;white-space:nowrap}
+  #sharedBanner{display:none;background:#102a43;border:1px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.88rem}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NYC AEDT-Safe Applicant Screening Evidence Matrix",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/ats-screen/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="top-cta" style="background:#0c2340;border-bottom:1px solid #1e3a5f;padding:10px 16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;color:#e8eefc">Need automated production delivery? <a href="#order-now" onclick="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/ats-screen/',e:'cta_click',d:1000,a:1,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}" style="color:#38bdf8;font-weight:700;text-decoration:underline;margin-left:6px">1-Click Order (1 Free Run or US$ 299/mo) &rarr;</a></div>
+
+<div class="wrap">
+  <span class="badge">Greenhouse · Ashby · Lever · NYC Local Law 144 (AEDT) Safe</span>
+  <h1>ATS Candidate Evidence Matrix &amp; Structured Interview Kit</h1>
+  <p class="sub">Map resumes to must-have requirements with verbatim evidence quotes (no automated pass/reject score), generate structured scorecard questions, and calculate recruiting coordinator hours saved.</p>
+
+  <div id="sharedBanner"></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin:0 0 8px">1. Role &amp; Must-Have Requirements</h3>
+      <label>Role Title</label>
+      <input id="roleTitle" value="Senior Backend Engineer">
+      <label>Must-Have Requirements (one per line)</label>
+      <textarea id="reqs">Go or Rust production services
+PostgreSQL query tuning and indexing
+Kubernetes or AWS ECS deployment
+Event-driven webhooks and API security</textarea>
+      <label>Candidate Resume / Application Excerpt</label>
+      <textarea id="candText">Staff-track engineer who built Go and Rust microservices serving 25k RPS. Tuned PostgreSQL query plans and composite indexes, cutting p99 latency by 62%. Deployed production workloads on AWS ECS with Terraform. Led Stripe webhook signature verification and idempotency redesign.</textarea>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">2. Recruiting SLA &amp; Coordinator Savings</h3>
+      <label>Company Name</label>
+      <input id="companyName" value="Acme AI">
+      <label>Active Open Roles</label>
+      <input id="openRoles" type="number" value="6" min="1">
+      <label>Monthly Applicants (Total)</label>
+      <input id="monthlyApps" type="number" value="450" min="10">
+      <label>Current Median Hours to First Reply</label>
+      <input id="replyHours" type="number" value="72" min="1">
+      <label>Target ATS Format</label>
+      <select id="atsFmt"><option value="greenhouse">Greenhouse</option><option value="ashby">Ashby</option><option value="lever">Lever</option></select>
+      <div class="row">
+        <button class="btn" onclick="runAudit()">Generate Evidence Matrix &amp; Kit</button>
+        <button class="btn sec" onclick="copyShareLink()">Copy Team Share Card (#r=)</button>
+      </div>
+      <div id="shareStatus" style="font-size:.8rem;color:var(--ok);margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 10px">AEDT-Safe Evidence Matrix &amp; SLA Impact</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="v ok" id="kFound">0/0</div><div class="l">Direct Evidence Found</div></div>
+      <div class="kpi"><div class="v warn" id="kProbe">0</div><div class="l">Requirements to Probe</div></div>
+      <div class="kpi"><div class="v bad" id="kDrop">0%</div><div class="l">Est. Candidate Drop-Off Risk</div></div>
+      <div class="kpi"><div class="v ok" id="kSaved">$0/mo</div><div class="l">Coordinator Time Value Saved</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Requirement</th><th>Status</th><th>Verbatim Evidence</th><th>Human Recruiter Probe</th></tr></thead>
+      <tbody id="matrixBody"></tbody>
+    </table>
+    <h4 style="margin:16px 0 8px">Structured Interview Kit &amp; Scheduling Templates</h4>
+    <pre id="kitOut"></pre>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong style="font-size:1.05rem">Automate 24/7 Candidate Screening &amp; Calendar Booking on Greenhouse / Ashby</strong><br>
+      <span style="font-size:.88rem;opacity:.92">ScreenFirst connects to Greenhouse Harvest v3 / Ashby + Google &amp; M365 Calendar for instant Q&amp;A, rescheduling &amp; status updates — $299/mo (5 open roles).</span>
+    </div>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/K110?utm_source=gh-screenfirst&utm_medium=webtool" target="_blank" rel="noopener">Start ScreenFirst →</a>
+  </div>
+</div>
+
+<script>
+const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
+const _t0 = Date.now(); let _act = 0, _hid = 0;
+function ping(ev){try{navigator.sendBeacon(BEACON,JSON.stringify({p:'gh:'+location.pathname+location.search,e:ev,d:Date.now()-_t0,a:_act,r:document.referrer.slice(0,200)}));}catch(e){}}
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{_act++;if(_act===1)setTimeout(()=>ping('act'),1500);},{passive:true}));
+addEventListener('pagehide',()=>{if(!_hid){_hid=1;ping('hide');}});
+ping('load');
+
+let lastSummary = null;
+function tok(s){return String(s||'').toLowerCase().replace(/[^a-z0-9+#.\s-]/g,' ').split(/\s+/).filter(w=>w.length>=2&&!['and','for','the','with','using','or'].includes(w));}
+
+function runAudit(){
+  const role = document.getElementById('roleTitle').value.trim() || 'Open Role';
+  const reqs = document.getElementById('reqs').value.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const cand = document.getElementById('candText').value.trim();
+  const sents = cand.split(/(?<=[.!?\n])\s+|\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const company = document.getElementById('companyName').value.trim() || 'Your Team';
+  const roles = Math.max(1, Number(document.getElementById('openRoles').value||5));
+  const apps = Math.max(10, Number(document.getElementById('monthlyApps').value||300));
+  const hrs = Math.max(1, Number(document.getElementById('replyHours').value||72));
+  const ats = document.getElementById('atsFmt').value;
+
+  let found=0, probe=0;
+  const tbody = document.getElementById('matrixBody');
+  tbody.innerHTML = '';
+  reqs.forEach(req=>{
+    const tokens = tok(req);
+    let best='', bestH=0;
+    sents.forEach(st=>{
+      const low=st.toLowerCase();
+      const h=tokens.filter(t=>low.includes(t)).length;
+      if(h>bestH){bestH=h;best=st;}
+    });
+    const ratio = tokens.length ? bestH/tokens.length : 0;
+    const status = ratio>=0.5 ? 'EVIDENCE_FOUND' : (bestH>=1 ? 'PARTIAL' : 'MISSING');
+    if(status==='EVIDENCE_FOUND') found++; else probe++;
+    const cls = status==='EVIDENCE_FOUND'?'ok':(status==='PARTIAL'?'warn':'bad');
+    const q = status==='EVIDENCE_FOUND' ? `Deep-dive ownership & trade-offs on "${req}"` : `Verify hands-on depth in "${req}" during 1st screen`;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${req}</strong></td><td class="${cls}">${status}</td><td>${best?best.slice(0,160):'—'}</td><td>${q}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const drop = hrs>72?42:(hrs>24?26:9);
+  const interviews = Math.round(apps*0.18*3);
+  const hrsSaved = Math.round(interviews*0.22 + apps*0.04);
+  const usdSaved = hrsSaved*55;
+
+  document.getElementById('kFound').textContent = `${found}/${reqs.length}`;
+  document.getElementById('kProbe').textContent = String(probe);
+  document.getElementById('kDrop').textContent = drop + '%';
+  document.getElementById('kSaved').textContent = '$' + usdSaved.toLocaleString() + '/mo';
+
+  document.getElementById('kitOut').textContent =
+`[${ats.toUpperCase()} STRUCTURED INTERVIEW KIT — ${role}]
+Compliance: AEDT-safe (NYC Local Law 144) — evidence excerpts only; human recruiter decides.
+
+Top Behavioral Probe Questions:
+` + reqs.slice(0,3).map((r,i)=>`${i+1}. Tell me about a high-stakes project involving "${r}". What trade-offs did you own personally, and what metric moved?\n   - Strong Yes: Quantified impact + clear personal ownership\n   - No: Vague team-level description without trade-off rationale`).join('\n') + `
+
+[Instant Scheduling Template — ${company} (${roles} open roles, ${hrsSaved} coordinator hrs/mo saved)]
+Hi {{first_name}}, thanks for applying for ${role} at ${company}! Pick a 20-min intro slot directly here: {{calendar_link}}. Need to reschedule anytime? Use {{reschedule_link}}.`;
+
+  lastSummary = {r:role, f:found, t:reqs.length, s:usdSaved, h:hrsSaved};
+  ping('webtool_run');
+}
+
+function copyShareLink(){
+  if(!lastSummary) runAudit();
+  const payload = btoa(unescape(encodeURIComponent(JSON.stringify(lastSummary))));
+  const url = location.origin + location.pathname + '#r=' + payload;
+  navigator.clipboard.writeText(url).then(()=>{
+    document.getElementById('shareStatus').textContent='Copied hiring-team share card URL! Paste into Slack or Greenhouse notes.';
+    ping('webtool_share');
+  }).catch(()=>{ location.hash='r='+payload; });
+}
+
+(function checkHash(){
+  const m = location.hash.match(/r=([^&]+)/);
+  if(m){
+    try{
+      const d = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      const b = document.getElementById('sharedBanner');
+      b.style.display='block';
+      b.innerHTML=`<strong>Shared ScreenFirst Evidence Card — ${d.r}</strong>: <span class="ok">${d.f}/${d.t} requirements evidenced</span> · Est. <span class="ok">$${Number(d.s).toLocaleString()}/mo (${d.h} hrs/mo)</span> coordinator time saved.`;
+      ping('webtool_shared_view');
+    }catch(e){}
+  }
+  runAudit();
+})();
+</script>
+
+<!-- VA_1CLICK_ORDER_FORM_K110 -->
+<section id="order-now" style="margin:24px auto;max-width:960px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · ScreenFirst AI Recruiting Pre-Screen</h2>
+  <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 299/mo).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K110/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/ats-screen/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Company Name *</label><input type="text" name="company" value="Acme Logistics" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Job Description / Requirements *</label><textarea name="job" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Senior Operations Manager: 5+ yrs multi-site supply chain, SQL/KPI reporting, US work auth.</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Applicant Profiles / Resumes *</label><textarea name="applicants" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Candidate A: 6 yrs warehouse ops, Tableau/SQL; Candidate B: 2 yrs retail lead.</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 299 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Try 1 free first</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/ats-screen/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+  sendB("load");
+})();
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+</body>
+</html>

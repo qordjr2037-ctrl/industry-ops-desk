@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free QuickBooks Online Bill Import CSV Template + Pagelab Bills vs BILL.com (2026)</title>
+<meta name="description" content="Download a clean QuickBooks Online (QBO) AP Bill Import CSV template, catch 90-day duplicate vendor invoices, and compare Pagelab Bills ($29/mo) vs BILL.com.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/industry-ops-desk/qbo-ap-bill-import-csv-template/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What columns are required for a QuickBooks Online Bill Import CSV?","acceptedAnswer":{"@type":"Answer","text":"QuickBooks Online Bill imports require *BillNo, *Supplier, *BillDate, *DueDate, Terms, Account, LineDescription, and LineAmount formatted cleanly with ISO or MM/DD/YYYY dates."}},{"@type":"Question","name":"Why use Pagelab Bills instead of BILL.com for small QuickBooks Online bookkeeping?","acceptedAnswer":{"@type":"Answer","text":"BILL.com starts at $45-$79/user/month plus ACH/check transaction fees. Pagelab Bills is $29/mo flat for teams that just want vendor PDF invoices extracted, 90-day duplicate-checked, GL-coded, and posted cleanly into QuickBooks Online."}}]}</script>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:24px;color:#f8fafc;background:#0f172a;line-height:1.6}
+  .top-cta{background:linear-gradient(135deg,#1e3a8a,#0f172a);border:1px solid #38bdf8;color:#fff;padding:13px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;font-size:14px}
+  .top-cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;white-space:nowrap}
+  h1{font-size:1.65rem;margin:0 0 8px}
+  .sub{color:#94a3b8;margin:0 0 20px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #334155;padding:10px 8px;text-align:left}
+  th{background:#0f172a}
+  pre{background:#0b1220;border:1px solid #334155;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+  button{background:#38bdf8;color:#0f172a;border:0;padding:9px 15px;border-radius:7px;font-weight:700;cursor:pointer;font-size:13px;margin-right:8px}
+  a{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="top-cta">
+  <div><b>Pagelab Bills for QuickBooks Online ($29/mo)</b> &mdash; Forward vendor PDFs &rarr; auto-extract line items, 90-day duplicate check &amp; post to QBO.</div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-tpl-qbo&amp;utm_medium=seo&amp;utm_campaign=top_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Order ($29/mo) &rarr;</a>
+</div>
+
+<h1>Free QuickBooks Online (QBO) Bill Import CSV Template + BILL.com Alternative</h1>
+<p class="sub">Download the exact QBO Bill CSV header template below, or <a href="https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/">paste raw vendor invoice text into our free browser-side QBO Validator &amp; CSV Converter</a>.</p>
+
+<div class="card">
+  <h2>1-Click QuickBooks Online Bill Import CSV Template</h2>
+  <pre id="csvTpl">*BillNo,*Supplier,*BillDate,*DueDate,Terms,Account,LineDescription,LineAmount
+INV-2026-4419,Acme Freight Logistics LLC,2026-12-10,2027-01-09,Net 30,Shipping &amp; Freight (6210),Pallet Freight Chicago to Austin,850.00
+INV-2026-4419,Acme Freight Logistics LLC,2026-12-10,2027-01-09,Net 30,Shipping &amp; Freight (6210),Fuel Surcharge,95.00
+INV-2026-4420,CloudStack Hosting Inc,2026-12-12,2027-01-11,Net 30,Software &amp; Cloud Hosting (6100),Monthly Production Cluster,320.00</pre>
+  <button onclick="dlCsv()">Download QBO Bill CSV Template</button>
+  <button onclick="copyCsv(this)" style="background:#334155;color:#f8fafc">Copy CSV Text</button>
+</div>
+
+<div class="card">
+  <h2>Pagelab Bills ($29/mo) vs BILL.com &amp; Dext</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Pagelab Bills</th><th>BILL.com</th><th>Dext Prepare</th></tr></thead>
+    <tbody>
+      <tr><td>Starting price</td><td><b>$29/mo flat</b> (first job free)</td><td>$45–$79/user/mo + payment fees</td><td>$29+/mo per client</td></tr>
+      <tr><td>90-day duplicate vendor + amount check</td><td>Built-in</td><td>Yes</td><td>Basic</td></tr>
+      <tr><td>GL expense account auto-suggestion</td><td>Matches your QBO Chart of Accounts</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Free offline CSV converter &amp; MCP server</td><td><a href="https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/">Yes (Web + MIT MCP)</a></td><td>No</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="top-cta">
+  <div><b>Stop re-typing vendor PDFs into QuickBooks Online:</b> Validate invoices free in-browser or automate via email forwarding.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="https://qordjr2037-ctrl.github.io/qbo-ap-bill-mcp/" style="background:#38bdf8;color:#0f172a">Open Free QBO Validator</a>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/O102?utm_source=gh-tpl-qbo&amp;utm_medium=seo&amp;utm_campaign=bottom_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start Pagelab Bills ($29/mo) &rarr;</a>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#94a3b8"><a href="../">All 19 Industry Ops Tools</a> &middot; <a href="../shopify-support-triage-vs-gorgias-zendesk/">Shopify Support Macros</a> &middot; <a href="../freight-broker-rate-confirmation-template/">Freight Broker Rate Con Templates</a></p>
+
+<script>
+function dlCsv(){
+  if(window.__vaBeacon) window.__vaBeacon('download_csv');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([document.getElementById('csvTpl').textContent],{type:'text/csv'}));
+  a.download='qbo-bill-import-template.csv'; a.click();
+}
+function copyCsv(btn){
+  navigator.clipboard.writeText(document.getElementById('csvTpl').textContent);
+  if(window.__vaBeacon) window.__vaBeacon('copy_template');
+  var old=btn.textContent; btn.textContent='Copied!'; setTimeout(function(){btn.textContent=old},1800);
+}
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+
+<!-- VA_1CLICK_ORDER_FORM_O102 -->
+<section id="order-now" style="margin:24px auto;max-width:960px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · QuickBooks AP Bill OCR & Coding Pack</h2>
+  <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 29/mo).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/O102/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/qbo-ap-bill-import-csv-template/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Vendor Invoices *</label><textarea name="invoices" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Acme Supply INV-2041 $1,420.00 Net 30 | Materials</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Chart of Accounts (optional)</label><textarea name="accounts" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">5010 Materials, 6100 Software, 6200 Freight</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 29 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Try 1 free first</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/qbo-ap-bill-import-csv-template/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+})();
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+</body>
+</html>

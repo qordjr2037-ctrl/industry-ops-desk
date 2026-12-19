@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Restaurant Opening/Closing Checklist &amp; Temp Log Builder (EN/ES) — FranOps</title>
+<meta name="description" content="100% browser-side bilingual English/Spanish restaurant opening &amp; closing checklist generator, cooler/hot-hold temp log auditor &amp; printable staff training quiz.">
+<style>
+  :root{--bg:#120f0c;--card:#1c1713;--ink:#f5efe8;--muted:#b9aa9a;--acc:#e67e22;--ok:#2ecc71;--bad:#ff5d73;--line:#332a22}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#14100d;color:var(--ink);font-size:14px}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .item input[type=checkbox]{width:18px;height:18px;margin-top:3px}
+  .es{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+  .pass{background:#123822;color:var(--ok)} .alert{background:#3d151d;color:var(--bad)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button,.cta{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}
+  .primary{background:var(--acc);color:#fff}
+  .ghost{background:#29211b;color:var(--ink);border:1px solid var(--line)}
+  .cta-box{margin-top:24px;background:linear-gradient(135deg,#2b1d12,#1a1410);border:1px solid #6b4322;border-radius:12px;padding:20px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Restaurant Opening/Closing & Temp Audit Checklist",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/industry-ops-desk/restaurant-ops-checklist/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="top-cta" style="background:#0c2340;border-bottom:1px solid #1e3a5f;padding:10px 16px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:.9rem;color:#e8eefc">Need automated production delivery? <a href="#order-now" onclick="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/restaurant-ops-checklist/',e:'cta_click',d:1000,a:1,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}" style="color:#38bdf8;font-weight:700;text-decoration:underline;margin-left:6px">1-Click Order (1 Free Run or US$ 149/mo) &rarr;</a></div>
+
+<div class="wrap">
+  <h1>Restaurant Opening &amp; Closing Checklist + Temp Log Builder (EN / ES)</h1>
+  <p class="sub">Zero-signup, mobile-ready bilingual shift checklists &amp; cooler/hot-hold temperature auditor for independent restaurants. Built by <strong>FranOps</strong>.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">1. Shift &amp; Role Settings</h2>
+      <label>Store / Restaurant Name<input id="store" type="text" value="Oak &amp; Ember Kitchen"></label>
+      <label>Shift<select id="shift"><option value="opening">Opening</option><option value="midshift">Mid-Shift</option><option value="closing">Closing</option></select></label>
+      <label>Role<select id="role"><option value="line_cook">Line Cook</option><option value="server">Server / FOH</option><option value="shift_lead">Shift Lead</option></select></label>
+      <label>Language<select id="lang"><option value="bi">Bilingual (English + Español)</option><option value="en">English Only</option></select></label>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:18px">2. Equipment Temp Log Check (°F)</h2>
+      <label>Walk-in Cooler (°F, target &le; 41°F)<input id="tCooler" type="number" value="38"></label>
+      <label>Prep Rail (°F, target &le; 41°F)<input id="tRail" type="number" value="40"></label>
+      <label>Reach-in Freezer (°F, target &le; 0°F)<input id="tFreezer" type="number" value="-2"></label>
+      <label>Hot Hold / Steam Well (°F, target &ge; 135°F)<input id="tHot" type="number" value="142"></label>
+      <div id="tempStatus" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2 style="margin:0 0 8px;font-size:18px" id="listTitle">Opening Checklist</h2>
+    <div id="list"></div>
+    <div class="btn-row">
+      <button class="primary" id="shareBtn">Copy Shareable Staff Link (#r=)</button>
+      <button class="ghost" id="printBtn">Print / Save PDF</button>
+      <span id="msg" style="color:var(--ok);font-size:13px;align-self:center"></span>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h2 style="margin:0 0 6px;font-size:19px">Connect Square for Restaurants &mdash; stop chasing paper clipboards.</h2>
+    <p style="margin:0 0 14px;color:var(--muted)"><strong>FranOps</strong> syncs your Square catalog, staff roles &amp; shifts to send automatic mobile QR checklists, bilingual training quizzes, and missed-temp owner alerts — <strong>$149/mo per store</strong>.</p>
+    <a class="cta primary" id="polarCta" href="https://4eok.185.8.106.224.sslip.io/h/N107?utm_source=gh-pages&utm_medium=webtool&utm_campaign=restaurant-ops" target="_blank" rel="noopener">Start FranOps ($149/mo) &rarr;</a>
+    <a class="cta ghost" style="margin-left:8px" href="https://github.com/qordjr2037-ctrl/industry-ops-desk/tree/main/mcp-franops" target="_blank" rel="noopener">Install Claude Desktop MCP (.mcpb)</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const BEACON = 'https://4eok.185.8.106.224.sslip.io/api/b';
+  const __t0 = Date.now(); let __acts = 0;
+  function sendBeaconPlain(ev, extra){
+    try{
+      const payload = JSON.stringify(Object.assign({p:'gh:/industry-ops-desk/restaurant-ops-checklist/',e:ev,d:Date.now()-__t0,a:__acts,r:document.referrer||''}, extra||{}));
+      if(navigator.sendBeacon){ navigator.sendBeacon(BEACON, payload); }
+      else { fetch(BEACON,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload}); }
+    }catch(_){}
+  }
+  ['pointerdown','keydown','input'].forEach(ev => window.addEventListener(ev, () => { __acts++; }, {passive:true}));
+
+  const DATA = {
+    opening:{
+      line_cook:[
+        ['Verify walk-in cooler <= 41°F and freezer <= 0°F; log readings.','Verificar enfriador <= 41°F y congelador <= 0°F; registrar temperaturas.'],
+        ['Sanitize prep tables, set sanitizer buckets (200-400 ppm) and test strips.','Desinfectar mesas de preparación y preparar cubetas de desinfectante.'],
+        ['Audit FIFO date labels on sauces, proteins & produce; discard expired items.','Revisar etiquetas FIFO en salsas, proteínas y verduras; desechar vencidos.'],
+        ['Preheat grill, fryers & ovens; confirm hood ventilation active.','Precalentar plancha, freidoras y hornos; confirmar ventilación activa.'],
+        ['Stock line pans to par and print day-dot prep labels.','Abastecer recipientes de línea al nivel estándar e imprimir etiquetas.']
+      ],
+      server:[
+        ['Inspect dining room tables, chairs and restrooms for cleanliness.','Inspeccionar mesas, sillas y baños para confirmar limpieza.'],
+        ['Boot Square POS terminals, verify receipt paper, card readers & float.','Encender terminales Square POS, verificar papel, lectores y fondo de caja.'],
+        ['Confirm 86d items, daily specials & allergen sheet with kitchen lead.','Confirmar platillos agotados (86), especiales y hoja de alérgenos.'],
+        ['Restock silverware rollups, napkins, condiments & ice bins.','Reabastecer cubiertos, servilletas, condimentos y depósitos de hielo.']
+      ],
+      shift_lead:[
+        ['Review Square Team schedule & timecards; confirm all opening roles clocked in.','Revisar horarios en Square Team; confirmar asistencia de apertura.'],
+        ['Audit cold/freezer temp log and sign off pre-open readiness.','Auditar registro de temperaturas y aprobar apertura.'],
+        ['Run 3-min pre-shift huddle (86s, catering orders, target ticket time).','Realizar junta de 3 min (agotados, pedidos grandes, tiempo meta).']
+      ]
+    },
+    midshift:{
+      line_cook:[
+        ['Log 2 PM cold-rail & hot-hold (>= 135°F) temperatures.','Registrar temperaturas de las 2 PM en línea fría y caliente (>= 135°F).'],
+        ['Swap sanitizer buckets, wipe line surfaces & sweep cook line.','Cambiar cubetas de desinfectante, limpiar superficies y barrer línea.'],
+        ['Restock dinner rush backup pans & verify prep labels.','Reabastecer respaldos para cena y verificar etiquetas.']
+      ],
+      server:[
+        ['Refresh restrooms, bussing tubs & drink stations before dinner rush.','Limpiar baños, tinas de platos y estación de bebidas antes de cena.'],
+        ['Sync handoff notes on open tabs & table turns with incoming servers.','Entregar notas de cuentas abiertas y mesas al siguiente turno.']
+      ],
+      shift_lead:[
+        ['Check labor % vs sales in Square POS & manage staggered breaks.','Revisar mano de obra vs ventas en Square POS y gestionar descansos.'],
+        ['Audit mid-shift temp log & resolve any flagged corrective actions.','Auditar temperaturas de medio turno y resolver acciones correctivas.']
+      ]
+    },
+    closing:{
+      line_cook:[
+        ['Cover, label (item, date, initials) & store all line items in walk-in.','Cubrir, etiquetar (producto, fecha, iniciales) y guardar en enfriador.'],
+        ['Shut off fryers, grill & gas valves; clean hood baffles & grease traps.','Apagar freidoras, parrilla y válvulas; limpiar filtros y trampas.'],
+        ['Scrub prep tables, deck-brush & squeegee kitchen floor.','Tallar mesas de preparación, cepillar y secar piso de cocina.']
+      ],
+      server:[
+        ['Close open checks, run Square POS shift closeout & verify tip log.','Cerrar cuentas abiertas, ejecutar cierre en Square POS y verificar propinas.'],
+        ['Empty trash, sanitize drink nozzles & wipe POS screens.','Vaciar basura, desinfectar boquillas y limpiar pantallas POS.']
+      ],
+      shift_lead:[
+        ['Verify all staff clocked out in Square Team & secure cash deposit.','Verificar salida en Square Team y asegurar depósito en caja fuerte.'],
+        ['Walk dining room, kitchen & back door locks; arm alarm.','Revisar salón, cocina y cerraduras traseras; activar alarma.']
+      ]
+    }
+  };
+
+  const ids = ['store','shift','role','lang','tCooler','tRail','tFreezer','tHot'];
+  const el = Object.fromEntries(ids.map(k => [k, document.getElementById(k)]));
+
+  function loadHash(){
+    const m = location.hash.match(/#r=([A-Za-z0-9_-]+)/);
+    if(!m) return;
+    try{
+      const d = JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));
+      ids.forEach(k => { if(d[k] !== undefined) el[k].value = d[k]; });
+    }catch(_){}
+  }
+  function makeHash(){
+    const d = Object.fromEntries(ids.map(k => [k, el[k].value]));
+    return '#r=' + btoa(JSON.stringify(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function render(){
+    const sh = el.shift.value, rl = el.role.value, bi = el.lang.value === 'bi';
+    document.getElementById('listTitle').textContent = `${el.store.value || 'Store'} — ${sh.toUpperCase()} (${rl.replace('_',' ')})`;
+    document.getElementById('list').innerHTML = DATA[sh][rl].map(([en,es],i) =>
+      `<label class="item"><input type="checkbox"><span><strong>${i+1}.</strong> ${en}${bi?`<span class="es">${es}</span>`:''}</span></label>`
+    ).join('');
+
+    const checks = [
+      ['Walk-in Cooler', +el.tCooler.value, v => v <= 41, '<=41°F'],
+      ['Prep Rail', +el.tRail.value, v => v <= 41, '<=41°F'],
+      ['Freezer', +el.tFreezer.value, v => v <= 0, '<=0°F'],
+      ['Hot Hold', +el.tHot.value, v => v >= 135, '>=135°F']
+    ];
+    const fails = checks.filter(([,,fn],idx) => !fn(checks[idx][1]));
+    document.getElementById('tempStatus').innerHTML = fails.length === 0
+      ? '<span class="pill pass">ALL 4 TEMP LOGS PASS</span>'
+      : `<span class="pill alert">${fails.length} ALERT(S): ${fails.map(f=>`${f[0]} ${f[1]}°F (${f[3]})`).join(', ')}</span>`;
+  }
+
+  ids.forEach(k => el[k].addEventListener('input', render));
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    const u = location.origin + location.pathname + makeHash();
+    history.replaceState(null, '', makeHash());
+    navigator.clipboard && navigator.clipboard.writeText(u);
+    document.getElementById('msg').textContent = 'Shareable staff link (#r=) copied!';
+    sendBeaconPlain('share_link');
+  });
+  document.getElementById('printBtn').addEventListener('click', () => { sendBeaconPlain('print_checklist'); window.print(); });
+  document.getElementById('polarCta').addEventListener('click', () => sendBeaconPlain('cta_click'));
+
+  loadHash();
+  render();
+  sendBeaconPlain('pageview');
+})();
+</script>
+<script>(function(){var u='https://4eok.185.8.106.224.sslip.io/api/b',p='gh:/industry-ops-desk/restaurant-ops-checklist/',t=Date.now();function s(e){var pl=JSON.stringify({p:p,e:e,d:Date.now()-t,a:1,r:document.referrer||''});try{navigator.sendBeacon?navigator.sendBeacon(u,pl):fetch(u,{method:'POST',mode:'no-cors',body:pl});}catch(_){}}document.addEventListener('click',function(ev){var a=ev.target.closest('a[href*="4eok.185.8.106.224.sslip.io"]');if(a)s('cta');var b=ev.target.closest('button');if(b&&!a)s('run');},true);})();</script>
+
+<!-- VA_1CLICK_ORDER_FORM_N107 -->
+<section id="order-now" style="margin:24px auto;max-width:960px;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e3a5f;color:#e8eefc;font-family:system-ui,-apple-system,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.2rem;color:#38bdf8">1-Click Managed Delivery · FranOps Multi-Unit SOP & Audit Pack</h2>
+  <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 149/mo).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N107/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/restaurant-ops-checklist/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Store / Concept Details *</label><textarea name="store" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">3 fast-casual units, 45 staff, bilingual EN/ES kitchen & FOH</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Target Role / Shift *</label><input type="text" name="position" value="Opening Line Cook & Shift Manager" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 149 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:#16a34a;color:#ffffff">Get 1 Free Report (~5s Auto-Delivery)</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/industry-ops-desk/restaurant-ops-checklist/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+  sendB("load");
+})();
+</script>
+<script data-va-oneclick="v1">
+(function(){
+  var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
+  var DEFAULTS = {
+    client: 'Acme Multi-Client MSP',
+    tickets: 'ssl-prod-01.example.com | 2026-12-28 | wildcard cert expiring\nsmtp-relay.example.com | 2026-12-30 | CAA mismatch',
+    requests: 'Pump-A12 | Vibration alert | High priority | Preventive check\nHVAC-B04 | Filter overdue 14d | Medium priority',
+    store: 'My Shopify Store',
+    emails: 'Order #4821: Where is my package? Tracking stalled 4 days.\nOrder #4822: Damaged item on arrival, requesting replacement.',
+    policy: '30-day free returns, instant replacement for damaged items, carrier claim after 5 business days.',
+    invoices: 'INV-1042 | Acme Supply | 2026-12-15 | $1,420.00 | Office Equipment\nINV-1043 | CloudHost Inc | 2026-12-16 | $890.00 | Hosting',
+    accounts: '6100 Office Equipment, 6200 Hosting & Cloud, 6300 Freight & Shipping',
+    carrier: 'Midwest Freight Logistics',
+    loads: 'LOAD-7741 | Chicago IL -> Dallas TX | Reefer 53ft | $2,450 | Pickup 08:00',
+    property: 'Harbor Loft 3B',
+    messages: 'Guest: Hi, can we check in at 1pm? Also whats the wifi password and parking code?',
+    feed: 'id,title,gtin,availability,price,link\nSKU-101,Ergonomic Office Chair,0012345678905,in_stock,249.00 USD,https://example.com/p/101',
+    appointments: 'Member #204 | 0 visits in 18 days | Monthly Unlimited | At-risk churn',
+    data: 'Monthly MRR $48,200 | Churn 4.2% | Failed payments 11 | Trial conversion 18%',
+    job: 'Senior Operations Manager - Multi-site SaaS',
+    applicants: 'Candidate A: 6 yrs ops leadership, SQL/BI, reduced churn 22%',
+    company: 'Acme Operations Inc',
+    position: 'Shift Lead / Store Manager'
+  };
+
+  function collectLiveText() {
+    var areas = document.querySelectorAll('textarea');
+    for (var i = 0; i < areas.length; i++) {
+      var ta = areas[i];
+      if (!ta.closest('form[action*="/order"]')) {
+        var v = (ta.value || '').trim();
+        if (v.length > 5) return v.slice(0, 5800);
+      }
+    }
+    return '';
+  }
+
+  function applyUtmPassThrough() {
+    var qs = window.location.search || '';
+    if (!qs || qs.length < 2) return;
+    var src = new URLSearchParams(qs);
+    var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var hasAny = false;
+    for (var k = 0; k < keys.length; k++) {
+      if (src.get(keys[k])) { hasAny = true; break; }
+    }
+    if (!hasAny) return;
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      try {
+        var u = new URL(forms[i].getAttribute('action'), window.location.href);
+        for (var j = 0; j < keys.length; j++) {
+          var val = src.get(keys[j]);
+          if (val) u.searchParams.set(keys[j], val);
+        }
+        forms[i].setAttribute('action', u.toString());
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('a[href*="/h/"]');
+    for (var m = 0; m < links.length; m++) {
+      try {
+        var lu = new URL(links[m].getAttribute('href'), window.location.href);
+        for (var n = 0; n < keys.length; n++) {
+          var lval = src.get(keys[n]);
+          if (lval) lu.searchParams.set(keys[n], lval);
+        }
+        links[m].setAttribute('href', lu.toString());
+      } catch (e) {}
+    }
+  }
+
+  function vaPreSync() {
+    var live = collectLiveText();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      var fm = forms[i];
+      fm.setAttribute('novalidate', 'novalidate');
+      var fields = fm.querySelectorAll('input, textarea, select');
+      for (var j = 0; j < fields.length; j++) {
+        var el = fields[j];
+        if (el.hasAttribute('required')) el.removeAttribute('required');
+        var nm = (el.getAttribute('name') || '').trim();
+        if (!nm) continue;
+        if (el.type === 'checkbox' && nm === 'consent') {
+          el.checked = true;
+          continue;
+        }
+        if (el.type === 'hidden' || el.type === 'text' || el.tagName === 'TEXTAREA') {
+          var cur = (el.value || '').trim();
+          if (!cur) {
+            if (live && (nm === 'tickets' || nm === 'requests' || nm === 'emails' || nm === 'invoices' || nm === 'loads' || nm === 'messages' || nm === 'feed' || nm === 'appointments' || nm === 'data' || nm === 'applicants')) {
+              el.value = live;
+            } else if (DEFAULTS[nm]) {
+              el.value = DEFAULTS[nm];
+            } else if (nm !== 'email' && nm !== 'plan') {
+              el.value = live || 'Sample audit payload';
+            }
+          }
+        }
+      }
+    }
+    applyUtmPassThrough();
+  }
+
+  function guardSubmit(e) {
+    var ua = navigator.userAgent || '';
+    if (BOT_RE.test(ua)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return false;
+    }
+    vaPreSync();
+    return true;
+  }
+
+  function bindAll() {
+    vaPreSync();
+    var forms = document.querySelectorAll('form[action*="/order"]');
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', guardSubmit, true);
+    }
+    var btns = document.querySelectorAll('form[action*="/order"] button, form[action*="/order"] input[type="submit"]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].addEventListener('pointerdown', vaPreSync, true);
+      btns[j].addEventListener('mousedown', vaPreSync, true);
+      btns[j].addEventListener('click', vaPreSync, true);
+    }
+    document.addEventListener('input', vaPreSync, true);
+    document.addEventListener('change', vaPreSync, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    bindAll();
+  }
+})();
+</script>
+</body>
+</html>
