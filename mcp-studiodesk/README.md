@@ -1,5 +1,7 @@
 # StudioDesk — Fitness & Salon Member Retention MCP (`fitness-studio-retention-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-industry-ops-desk-c880920b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-industry-ops-desk-c880920b)
+
 Zero-dependency Model Context Protocol (MCP) server for Pilates, Yoga, Boutique Fitness Studios, and Hair/Beauty Salons using Mindbody, Square, or Vagaro.
 
 ## Interactive Free Web Tool (No Install)
