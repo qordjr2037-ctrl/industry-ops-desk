@@ -176,7 +176,7 @@
 </script>
 
   <p style="font-size:.88rem;margin:12px 0">Comparisons: <a href="./msp-documentation-vs-it-glue-hudu/" style="color:#38bdf8">MSPDocs vs IT Glue &amp; Hudu</a> &middot; <a href="./odoo-maintenance-cmms-vs-fiix-upkeep/" style="color:#38bdf8">Odoo Maintenance CMMS vs Fiix &amp; UpKeep</a></p>
-<script data-va-oneclick="v2">
+<script data-va-oneclick="v3">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -288,6 +288,8 @@
       e.stopImmediatePropagation();
       return false;
     }
+    var hps = (e && e.target && e.target.querySelectorAll) ? e.target.querySelectorAll('input[name="website"]') : [];
+    for (var hi = 0; hi < hps.length; hi++) hps[hi].value = '';
     vaPreSync();
     return true;
   }

@@ -60,7 +60,7 @@ document.getElementById("go").onclick=make;document.getElementById("pr").onclick
   <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 199/mo).</p>
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N120/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/asset-qr-labels/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
-    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
     <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: customize details or work email (not required — opens instantly in browser)</summary>
 <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Equipment / Maintenance Requests *</label><textarea name="requests" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">CNC-04 spindle vibration alert; HVAC-Roof-2 filter overdue 12 days</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">PM Schedule / Priority Rules (optional)</label><textarea name="rules" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Safety-critical P1 within 2h; weekly PM every Monday 06:00</textarea></div>
     <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box"></div>
@@ -126,7 +126,7 @@ document.getElementById("go").onclick=make;document.getElementById("pr").onclick
   <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 60s Report</button>
   <button type="button" class="va-m-shr" onclick="try{if(typeof copyShareLink==='function')copyShareLink();else if(typeof copyShare==='function')copyShare();else navigator.clipboard&&navigator.clipboard.writeText(location.href);}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; Share</button>
 </div>
-<script data-va-oneclick="v2">
+<script data-va-oneclick="v3">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -238,6 +238,8 @@ document.getElementById("go").onclick=make;document.getElementById("pr").onclick
       e.stopImmediatePropagation();
       return false;
     }
+    var hps = (e && e.target && e.target.querySelectorAll) ? e.target.querySelectorAll('input[name="website"]') : [];
+    for (var hi = 0; hi < hps.length; hi++) hps[hi].value = '';
     vaPreSync();
     return true;
   }

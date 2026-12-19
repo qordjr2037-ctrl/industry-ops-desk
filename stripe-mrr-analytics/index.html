@@ -226,7 +226,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
   <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 299/mo).</p>
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K118/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/stripe-mrr-analytics/',e:'cta',d:1000,a:2,r:document.referrer||''});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
-    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
     <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: customize details or work email (not required — opens instantly in browser)</summary>
 <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">MRR / Subscription Export CSV *</label><textarea name="data" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">month,new_mrr,expansion_mrr,churn_mrr
 2026-10,12000,3400,2100
@@ -278,7 +278,7 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
   sendB("load");
 })();
 </script>
-<script data-va-oneclick="v2">
+<script data-va-oneclick="v3">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -390,6 +390,8 @@ FROM lagged GROUP BY 1 ORDER BY 1 DESC;`;
       e.stopImmediatePropagation();
       return false;
     }
+    var hps = (e && e.target && e.target.querySelectorAll) ? e.target.querySelectorAll('input[name="website"]') : [];
+    for (var hi = 0; hi < hps.length; hi++) hps[hi].value = '';
     vaPreSync();
     return true;
   }

@@ -71,7 +71,7 @@
       <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N101/order?utm_source=gh-gmc-feed-fix&amp;utm_medium=top_express" onsubmit="var c=document.getElementById('csv');if(c&&c.value.trim())this.feed.value=c.value.slice(0,5800);try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N101/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
-        <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="feed" value="id,title,gtin,price,availability&#10;SKU-101,FREE SHIPPING BEST SELLER RUNNING SHOES,,89.99,available">
         <input type="hidden" name="issues" value="Missing GTIN, promotional text in title, price currency mismatch">
         <button type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff">&#9889; Get 1 Free Fix Report (5s)</button>
@@ -231,7 +231,7 @@ navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify(
   <p style="margin:0 0 12px;font-size:.9rem;color:#9fb0d6">Submit directly below — no separate form required. Try 1 free run or start full monthly automation (US$ 490/mo).</p>
   <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N101/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/industry-ops-desk/gmc-feed-fix/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
     <input type="hidden" name="lang" value="en">
-    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="hidden" name="website" value=""></div>
     <details style="margin:8px 0"><summary style="cursor:pointer;color:#9fb0d6;font-size:.82rem">Optional: edit payload or add email (not required — 1-tap opens instantly in browser) &#9662;</summary>
 <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Product Feed CSV / XML Snippet *</label><textarea name="feed" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">id,title,gtin,price,availability
 SKU-101,Leather Wallet,,49.00 USD,in_stock</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">GMC Disapproval / Warning Notes (optional)</label><textarea name="issues" rows="2" maxlength="6000" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc;box-sizing:border-box">Missing GTIN, promotional text in title, price mismatch</textarea></div>
@@ -297,7 +297,7 @@ window.vaCopyMdBadge = function(btn) {
   } catch(e) {}
 };
 </script>
-<script data-va-oneclick="v2">
+<script data-va-oneclick="v3">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -409,6 +409,8 @@ window.vaCopyMdBadge = function(btn) {
       e.stopImmediatePropagation();
       return false;
     }
+    var hps = (e && e.target && e.target.querySelectorAll) ? e.target.querySelectorAll('input[name="website"]') : [];
+    for (var hi = 0; hi < hps.length; hi++) hps[hi].value = '';
     vaPreSync();
     return true;
   }
